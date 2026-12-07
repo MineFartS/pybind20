@@ -4,25 +4,12 @@
 
 from __future__ import annotations
 
-import re
+from datetime import date
 from pathlib import Path
 
 DIR = Path(__file__).parent.resolve()
 
-input_file = DIR.parent / "include/pybind20/detail/common.h"
-regex = re.compile(
-    r"""
-\#define \s+ PYBIND11_VERSION_MAJOR \s+ (?P<major>\d+) .*?
-\#define \s+ PYBIND11_VERSION_MINOR \s+ (?P<minor>\d+) .*?
-\#define \s+ PYBIND11_VERSION_PATCH \s+ (?P<patch>\S+)
-""",
-    re.MULTILINE | re.DOTALL | re.VERBOSE,
-)
-
-match = regex.search(input_file.read_text(encoding="utf-8"))
-assert match, "Unable to find version in pybind20/detail/common.h"
-__version__ = "{major}.{minor}.{patch}".format(**match.groupdict())
-
+__version__ = date.today().isoformat().replace('-', '.')
 
 def _to_int(s: str) -> int | str:
     try:
