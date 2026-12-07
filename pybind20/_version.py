@@ -1,7 +1,3 @@
-# This file will be replaced in the wheel with a hard-coded version. This only
-# exists to allow running directly from source without installing (not
-# recommended, but supported).
-
 from __future__ import annotations
 
 from datetime import date
@@ -19,3 +15,8 @@ def _to_int(s: str) -> int | str:
 
 
 version_info = tuple(_to_int(s) for s in __version__.split("."))
+
+def dynamic_metadata(field: str, settings: dict[str, object] | None = None) -> str:
+    assert field == "version"
+    return __version__
+
