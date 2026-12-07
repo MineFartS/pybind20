@@ -61,6 +61,7 @@ constexpr descr<N - 1> const_name(char const (&text)[N]) {
     return descr<N - 1>(text);
 }
 constexpr descr<0> const_name(char const (&)[1]) { return {}; }
+#define PYBIND11_CSTR(...) ::pybind11::detail::const_name(__VA_ARGS__)
 
 template <size_t Rem, size_t... Digits>
 struct int_to_str : int_to_str<Rem / 10, Rem % 10, Digits...> {};
