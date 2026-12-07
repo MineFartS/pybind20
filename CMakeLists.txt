@@ -1,4 +1,4 @@
-# CMakeLists.txt -- Build system for the pybind11 modules
+# CMakeLists.txt -- Build system for the pybind20 modules
 #
 # Copyright (c) 2015 Wenzel Jakob <wenzel@inf.ethz.ch>
 #
@@ -21,7 +21,7 @@ endif()
 include_guard(GLOBAL)
 
 # Extract project version from source
-file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/include/pybind11/detail/common.h"
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/include/pybind20/detail/common.h"
      pybind11_version_defines REGEX "#define PYBIND11_VERSION_(MAJOR|MINOR|PATCH) ")
 
 foreach(ver ${pybind11_version_defines})
@@ -36,7 +36,7 @@ endif()
 string(REGEX MATCH "^[0-9]+" PYBIND11_VERSION_PATCH "${PYBIND11_VERSION_PATCH}")
 
 project(
-  pybind11
+  pybind20
   LANGUAGES CXX
   VERSION "${PYBIND11_VERSION_MAJOR}.${PYBIND11_VERSION_MINOR}.${PYBIND11_VERSION_PATCH}")
 
@@ -46,10 +46,10 @@ include(CMakePackageConfigHelpers)
 include(CMakeDependentOption)
 
 if(NOT pybind11_FIND_QUIETLY)
-  message(STATUS "pybind11 v${pybind11_VERSION} ${pybind11_VERSION_TYPE}")
+  message(STATUS "pybind20 v${pybind11_VERSION} ${pybind11_VERSION_TYPE}")
 endif()
 
-# Check if pybind11 is being used directly or via add_subdirectory
+# Check if pybind20 is being used directly or via add_subdirectory
 if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
   ### Warn if not an out-of-source builds
   if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_CURRENT_BINARY_DIR)
@@ -68,7 +68,7 @@ if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
   if(DEFINED SKBUILD AND DEFINED ENV{PYBIND11_GLOBAL_SDIST})
     message(
       FATAL_ERROR
-        "PYBIND11_GLOBAL_SDIST is not supported, use nox -s build_global or a pybind11-global SDist instead."
+        "PYBIND11_GLOBAL_SDIST is not supported, use nox -s build_global or a pybind20-global SDist instead."
     )
   endif()
 
@@ -92,8 +92,8 @@ else()
 endif()
 
 # Options
-option(PYBIND11_INSTALL "Install pybind11 header files?" ${PYBIND11_MASTER_PROJECT})
-option(PYBIND11_TEST "Build pybind11 test suite?" ${PYBIND11_MASTER_PROJECT})
+option(PYBIND11_INSTALL "Install pybind20 header files?" ${PYBIND11_MASTER_PROJECT})
+option(PYBIND11_TEST "Build pybind20 test suite?" ${PYBIND11_MASTER_PROJECT})
 option(PYBIND11_NOPYTHON "Disable search for Python" OFF)
 option(PYBIND11_DISABLE_HANDLE_TYPE_NAME_DEFAULT_IMPLEMENTATION
        "To enforce that a handle_type_name<> specialization exists" OFF)
@@ -111,7 +111,7 @@ option(PYBIND11_USE_CROSSCOMPILING "Respect CMAKE_CROSSCOMPILING" OFF)
 
 cmake_dependent_option(
   USE_PYTHON_INCLUDE_DIR
-  "Install pybind11 headers in Python include directory instead of default installation prefix"
+  "Install pybind20 headers in Python include directory instead of default installation prefix"
   OFF "PYBIND11_INSTALL" OFF)
 
 set(PYBIND11_FINDPYTHON
@@ -120,7 +120,7 @@ set(PYBIND11_FINDPYTHON
 
 if(PYBIND11_MASTER_PROJECT)
 
-  # Allow PYTHON_EXECUTABLE if in FINDPYTHON mode and building pybind11's tests
+  # Allow PYTHON_EXECUTABLE if in FINDPYTHON mode and building pybind20's tests
   # (makes transition easier while we support both modes).
   if(PYBIND11_FINDPYTHON
      AND DEFINED PYTHON_EXECUTABLE
@@ -189,60 +189,60 @@ if(PYBIND11_MASTER_PROJECT)
 endif()
 
 set(PYBIND11_HEADERS
-    include/pybind11/detail/argument_vector.h
-    include/pybind11/detail/class.h
-    include/pybind11/detail/common.h
-    include/pybind11/detail/cpp_conduit.h
-    include/pybind11/detail/descr.h
-    include/pybind11/detail/dynamic_raw_ptr_cast_if_possible.h
-    include/pybind11/detail/exception_translation.h
-    include/pybind11/detail/function_record_pyobject.h
-    include/pybind11/detail/function_ref.h
-    include/pybind11/detail/holder_caster_foreign_helpers.h
-    include/pybind11/detail/init.h
-    include/pybind11/detail/internals.h
-    include/pybind11/detail/native_enum_data.h
-    include/pybind11/detail/pybind11_namespace_macros.h
-    include/pybind11/detail/struct_smart_holder.h
-    include/pybind11/detail/type_caster_base.h
-    include/pybind11/detail/typeid.h
-    include/pybind11/detail/using_smart_holder.h
-    include/pybind11/detail/value_and_holder.h
-    include/pybind11/attr.h
-    include/pybind11/buffer_info.h
-    include/pybind11/cast.h
-    include/pybind11/chrono.h
-    include/pybind11/common.h
-    include/pybind11/complex.h
-    include/pybind11/conduit/pybind11_conduit_v1.h
-    include/pybind11/conduit/pybind11_platform_abi_id.h
-    include/pybind11/conduit/wrap_include_python_h.h
-    include/pybind11/critical_section.h
-    include/pybind11/options.h
-    include/pybind11/eigen.h
-    include/pybind11/eigen/common.h
-    include/pybind11/eigen/matrix.h
-    include/pybind11/eigen/tensor.h
-    include/pybind11/embed.h
-    include/pybind11/eval.h
-    include/pybind11/gil.h
-    include/pybind11/gil_safe_call_once.h
-    include/pybind11/gil_simple.h
-    include/pybind11/iostream.h
-    include/pybind11/functional.h
-    include/pybind11/native_enum.h
-    include/pybind11/numpy.h
-    include/pybind11/operators.h
-    include/pybind11/pybind11.h
-    include/pybind11/pytypes.h
-    include/pybind11/subinterpreter.h
-    include/pybind11/stl.h
-    include/pybind11/stl_bind.h
-    include/pybind11/stl/filesystem.h
-    include/pybind11/trampoline_self_life_support.h
-    include/pybind11/type_caster_pyobject_ptr.h
-    include/pybind11/typing.h
-    include/pybind11/warnings.h)
+    include/pybind20/detail/argument_vector.h
+    include/pybind20/detail/class.h
+    include/pybind20/detail/common.h
+    include/pybind20/detail/cpp_conduit.h
+    include/pybind20/detail/descr.h
+    include/pybind20/detail/dynamic_raw_ptr_cast_if_possible.h
+    include/pybind20/detail/exception_translation.h
+    include/pybind20/detail/function_record_pyobject.h
+    include/pybind20/detail/function_ref.h
+    include/pybind20/detail/holder_caster_foreign_helpers.h
+    include/pybind20/detail/init.h
+    include/pybind20/detail/internals.h
+    include/pybind20/detail/native_enum_data.h
+    include/pybind20/detail/pybind11_namespace_macros.h
+    include/pybind20/detail/struct_smart_holder.h
+    include/pybind20/detail/type_caster_base.h
+    include/pybind20/detail/typeid.h
+    include/pybind20/detail/using_smart_holder.h
+    include/pybind20/detail/value_and_holder.h
+    include/pybind20/attr.h
+    include/pybind20/buffer_info.h
+    include/pybind20/cast.h
+    include/pybind20/chrono.h
+    include/pybind20/common.h
+    include/pybind20/complex.h
+    include/pybind20/conduit/pybind11_conduit_v1.h
+    include/pybind20/conduit/pybind11_platform_abi_id.h
+    include/pybind20/conduit/wrap_include_python_h.h
+    include/pybind20/critical_section.h
+    include/pybind20/options.h
+    include/pybind20/eigen.h
+    include/pybind20/eigen/common.h
+    include/pybind20/eigen/matrix.h
+    include/pybind20/eigen/tensor.h
+    include/pybind20/embed.h
+    include/pybind20/eval.h
+    include/pybind20/gil.h
+    include/pybind20/gil_safe_call_once.h
+    include/pybind20/gil_simple.h
+    include/pybind20/iostream.h
+    include/pybind20/functional.h
+    include/pybind20/native_enum.h
+    include/pybind20/numpy.h
+    include/pybind20/operators.h
+    include/pybind20/pybind20.h
+    include/pybind20/pytypes.h
+    include/pybind20/subinterpreter.h
+    include/pybind20/stl.h
+    include/pybind20/stl_bind.h
+    include/pybind20/stl/filesystem.h
+    include/pybind20/trampoline_self_life_support.h
+    include/pybind20/type_caster_pyobject_ptr.h
+    include/pybind20/typing.h
+    include/pybind20/warnings.h)
 
 # Compare with grep and warn if mismatched
 if(PYBIND11_MASTER_PROJECT)
@@ -250,7 +250,7 @@ if(PYBIND11_MASTER_PROJECT)
     GLOB_RECURSE _pybind11_header_check
     LIST_DIRECTORIES false
     RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"
-    CONFIGURE_DEPENDS "include/pybind11/*.h")
+    CONFIGURE_DEPENDS "include/pybind20/*.h")
   set(_pybind11_here_only ${PYBIND11_HEADERS})
   set(_pybind11_disk_only ${_pybind11_header_check})
   list(REMOVE_ITEM _pybind11_here_only ${_pybind11_header_check})
@@ -268,7 +268,7 @@ list(TRANSFORM PYBIND11_HEADERS PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/")
 # Cache variable so this can be used in parent projects
 set(pybind11_INCLUDE_DIR
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    CACHE INTERNAL "Directory where pybind11 headers are located")
+    CACHE INTERNAL "Directory where pybind20 headers are located")
 
 # Backward compatible variable for add_subdirectory mode
 if(NOT PYBIND11_MASTER_PROJECT)
@@ -287,8 +287,8 @@ if(NOT TARGET pybind11_headers)
   # Build the headers-only target (no Python included):
   # (long name used here to keep this from clashing in subdirectory mode)
   add_library(pybind11_headers INTERFACE)
-  add_library(pybind11::pybind11_headers ALIAS pybind11_headers) # to match exported target
-  add_library(pybind11::headers ALIAS pybind11_headers) # easier to use/remember
+  add_library(pybind20::pybind11_headers ALIAS pybind11_headers) # to match exported target
+  add_library(pybind20::headers ALIAS pybind11_headers) # easier to use/remember
 
   target_include_directories(
     pybind11_headers ${pybind11_system} INTERFACE $<BUILD_INTERFACE:${pybind11_INCLUDE_DIR}>
@@ -312,7 +312,7 @@ else()
   set(PYBIND11_INSTALL OFF)
 endif()
 
-include("${CMAKE_CURRENT_SOURCE_DIR}/tools/pybind11Common.cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/tools/pybind20Common.cmake")
 # https://github.com/jtojnar/cmake-snips/#concatenating-paths-when-building-pkg-config-files
 # TODO: cmake 3.20 adds the cmake_path() function, which obsoletes this snippet
 include("${CMAKE_CURRENT_SOURCE_DIR}/tools/JoinPaths.cmake")
@@ -328,9 +328,9 @@ endif()
 
 if(PYBIND11_INSTALL)
   if(DEFINED SKBUILD_PROJECT_NAME AND SKBUILD_PROJECT_NAME STREQUAL "pybind11_global")
-    install(DIRECTORY ${pybind11_INCLUDE_DIR}/pybind11 DESTINATION "${SKBUILD_HEADERS_DIR}")
+    install(DIRECTORY ${pybind11_INCLUDE_DIR}/pybind20 DESTINATION "${SKBUILD_HEADERS_DIR}")
   endif()
-  install(DIRECTORY ${pybind11_INCLUDE_DIR}/pybind11 DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY ${pybind11_INCLUDE_DIR}/pybind20 DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
   set(PYBIND11_CMAKECONFIG_INSTALL_DIR
       "${CMAKE_INSTALL_DATAROOTDIR}/cmake/${PROJECT_NAME}"
       CACHE STRING "install path for pybind11Config.cmake")
@@ -355,10 +355,10 @@ if(PYBIND11_INSTALL)
     FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
           ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake
           tools/FindPythonLibsNew.cmake
-          tools/pybind11Common.cmake
-          tools/pybind11Tools.cmake
-          tools/pybind11NewTools.cmake
-          tools/pybind11GuessPythonExtSuffix.cmake
+          tools/pybind20Common.cmake
+          tools/pybind20Tools.cmake
+          tools/pybind20NewTools.cmake
+          tools/pybind20GuessPythonExtSuffix.cmake
     DESTINATION ${PYBIND11_CMAKECONFIG_INSTALL_DIR})
 
   if(NOT PYBIND11_EXPORT_NAME)
@@ -369,7 +369,7 @@ if(PYBIND11_INSTALL)
 
   install(
     EXPORT "${PYBIND11_EXPORT_NAME}"
-    NAMESPACE "pybind11::"
+    NAMESPACE "pybind20::"
     DESTINATION ${PYBIND11_CMAKECONFIG_INSTALL_DIR})
 
   # pkg-config support
@@ -391,14 +391,14 @@ if(PYBIND11_INSTALL)
     endif()
   endif()
   join_paths(includedir_for_pc_file "\${prefix}" "${CMAKE_INSTALL_INCLUDEDIR}")
-  configure_file("${CMAKE_CURRENT_SOURCE_DIR}/tools/pybind11.pc.in"
-                 "${CMAKE_CURRENT_BINARY_DIR}/pybind11.pc" @ONLY)
-  install(FILES "${CMAKE_CURRENT_BINARY_DIR}/pybind11.pc"
+  configure_file("${CMAKE_CURRENT_SOURCE_DIR}/tools/pybind20.pc.in"
+                 "${CMAKE_CURRENT_BINARY_DIR}/pybind20.pc" @ONLY)
+  install(FILES "${CMAKE_CURRENT_BINARY_DIR}/pybind20.pc"
           DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/pkgconfig/")
 
   # When building a wheel, include __init__.py's for modules
-  # (see https://github.com/pybind/pybind11/pull/5552)
-  if(DEFINED SKBUILD_PROJECT_NAME AND SKBUILD_PROJECT_NAME STREQUAL "pybind11")
+  # (see https://github.com/pybind/pybind20/pull/5552)
+  if(DEFINED SKBUILD_PROJECT_NAME AND SKBUILD_PROJECT_NAME STREQUAL "pybind20")
     file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/empty")
     file(TOUCH "${CMAKE_CURRENT_BINARY_DIR}/empty/__init__.py")
     install(FILES "${CMAKE_CURRENT_BINARY_DIR}/empty/__init__.py"
@@ -436,9 +436,9 @@ else()
   endif()
 endif()
 
-# Better symmetry with find_package(pybind11 CONFIG) mode.
+# Better symmetry with find_package(pybind20 CONFIG) mode.
 if(NOT PYBIND11_MASTER_PROJECT)
   set(pybind11_FOUND
       TRUE
-      CACHE INTERNAL "True if pybind11 and all required components found on the system")
+      CACHE INTERNAL "True if pybind20 and all required components found on the system")
 endif()

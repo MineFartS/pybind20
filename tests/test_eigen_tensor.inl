@@ -5,11 +5,11 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/eigen/tensor.h>
+#include <pybind20/eigen/tensor.h>
 
 PYBIND11_NAMESPACE_BEGIN(eigen_tensor_test)
 
-namespace py = pybind11;
+namespace py = pybind20;
 
 PYBIND11_WARNING_DISABLE_MSVC(4127)
 
@@ -90,7 +90,7 @@ struct CustomExample {
 };
 
 template <int Options>
-void init_tensor_module(pybind11::module &m) {
+void init_tensor_module(pybind20::module &m) {
     const char *needed_options = "";
     if (Options == Eigen::ColMajor) {
         needed_options = "F";

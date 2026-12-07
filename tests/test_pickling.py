@@ -37,7 +37,7 @@ def test_pickle_simple_callable(protocol):
     # Note that `repr(m.simple_callable.__self__)` shows, e.g.:
     # `<pybind11_detail_function_record_v1__gcc_libstdcpp_cxxabi1018 object at 0x...>`
     # It is considered to be as much an implementation detail as the
-    # `pybind11::detail::function_record` C++ type is.
+    # `pybind20::detail::function_record` C++ type is.
 
     # @rainwoodman suggested that the unusual pickle roundtrip behavior could be
     # avoided by changing `reduce_ex_impl()` to produce, e.g.:
@@ -128,7 +128,7 @@ def test_roundtrip_simple_cpp_derived():
     assert isinstance(p2, m.SimpleBase)
     assert p2.num == 404
     # Issue #3062: pickleable base C++ classes can incur object slicing
-    #              if derived typeid is not registered with pybind11
+    #              if derived typeid is not registered with pybind20
     assert not m.check_dynamic_cast_SimpleCppDerived(p2)
 
 

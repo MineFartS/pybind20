@@ -7,7 +7,7 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/functional.h>
+#include <pybind20/functional.h>
 
 #include "constructor_stats.h"
 #include "pybind11_tests.h"
@@ -323,11 +323,11 @@ TEST_SUBMODULE(virtual_functions, m) {
 
     // test_recursive_dispatch_issue
     // #3357: Recursive dispatch fails to find python function override
-    pybind11::class_<AdderBase, Adder>(m, "Adder")
-        .def(pybind11::init<>())
+    pybind20::class_<AdderBase, Adder>(m, "Adder")
+        .def(pybind20::init<>())
         .def("__call__", &AdderBase::operator());
 
-    pybind11::class_<AdderBase::Data>(m, "Data").def(pybind11::init<>());
+    pybind20::class_<AdderBase::Data>(m, "Data").def(pybind20::init<>());
 
     m.def("add2",
           [](const AdderBase::Data &first,
@@ -417,7 +417,7 @@ TEST_SUBMODULE(virtual_functions, m) {
 //
 // These base classes are exactly the same, but we technically need distinct
 // classes for this example code because we need to be able to bind them
-// properly (pybind11, sensibly, doesn't allow us to bind the same C++ class to
+// properly (pybind20, sensibly, doesn't allow us to bind the same C++ class to
 // multiple python classes).
 class A_Repeat {
 #define A_METHODS                                                                                 \

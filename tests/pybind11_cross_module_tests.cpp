@@ -7,7 +7,7 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/stl_bind.h>
+#include <pybind20/stl_bind.h>
 
 #include "local_bindings.h"
 #include "pybind11_tests.h"
@@ -26,7 +26,7 @@ public:
 CrossDSOClass::~CrossDSOClass() = default;
 
 PYBIND11_MODULE(pybind11_cross_module_tests, m, py::mod_gil_not_used()) {
-    m.doc() = "pybind11 cross-module test module";
+    m.doc() = "pybind20 cross-module test module";
 
     // test_local_bindings.py tests:
     //
@@ -49,8 +49,8 @@ PYBIND11_MODULE(pybind11_cross_module_tests, m, py::mod_gil_not_used()) {
         py::set_error(PyExc_ValueError, "My value error");
         throw py::error_already_set();
     });
-    m.def("throw_pybind_value_error", []() { throw py::value_error("pybind11 value error"); });
-    m.def("throw_pybind_type_error", []() { throw py::type_error("pybind11 type error"); });
+    m.def("throw_pybind_value_error", []() { throw py::value_error("pybind20 value error"); });
+    m.def("throw_pybind_type_error", []() { throw py::type_error("pybind20 type error"); });
     m.def("throw_stop_iteration", []() { throw py::stop_iteration(); });
     m.def("throw_local_error", []() { throw LocalException("just local"); });
     m.def("throw_local_simple_error", []() { throw LocalSimpleException("external mod"); });

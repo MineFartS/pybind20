@@ -3,17 +3,17 @@
 Embedding the interpreter
 #########################
 
-While pybind11 is mainly focused on extending Python using C++, it's also
+While pybind20 is mainly focused on extending Python using C++, it's also
 possible to do the reverse: embed the Python interpreter into a C++ program.
 All of the other documentation pages still apply here, so refer to them for
-general pybind11 usage. This section will cover a few extra things required
+general pybind20 usage. This section will cover a few extra things required
 for embedding.
 
 Getting started
 ===============
 
 A basic executable with an embedded interpreter can be created with just a few
-lines of CMake and the ``pybind11::embed`` target, as shown below. For more
+lines of CMake and the ``pybind20::embed`` target, as shown below. For more
 information, see :doc:`/compiling`.
 
 .. code-block:: cmake
@@ -21,17 +21,17 @@ information, see :doc:`/compiling`.
     cmake_minimum_required(VERSION 3.15...4.2)
     project(example)
 
-    find_package(pybind11 REQUIRED)  # or `add_subdirectory(pybind11)`
+    find_package(pybind20 REQUIRED)  # or `add_subdirectory(pybind20)`
 
     add_executable(example main.cpp)
-    target_link_libraries(example PRIVATE pybind11::embed)
+    target_link_libraries(example PRIVATE pybind20::embed)
 
 The essential structure of the ``main.cpp`` file looks like this:
 
 .. code-block:: cpp
 
-    #include <pybind11/embed.h> // everything needed for embedding
-    namespace py = pybind11;
+    #include <pybind20/embed.h> // everything needed for embedding
+    namespace py = pybind20;
 
     int main() {
         py::scoped_interpreter guard{}; // start the interpreter and keep it alive
@@ -40,7 +40,7 @@ The essential structure of the ``main.cpp`` file looks like this:
     }
 
 The interpreter must be initialized before using any Python API, which includes
-all the functions and classes in pybind11. The RAII guard class ``scoped_interpreter``
+all the functions and classes in pybind20. The RAII guard class ``scoped_interpreter``
 takes care of the interpreter lifetime. After the guard is destroyed, the interpreter
 shuts down and clears its memory. No Python functions can be called after this.
 
@@ -53,8 +53,8 @@ the context of an executable with an embedded interpreter:
 
 .. code-block:: cpp
 
-    #include <pybind11/embed.h>
-    namespace py = pybind11;
+    #include <pybind20/embed.h>
+    namespace py = pybind20;
 
     int main() {
         py::scoped_interpreter guard{};
@@ -66,13 +66,13 @@ the context of an executable with an embedded interpreter:
         )");
     }
 
-Alternatively, similar results can be achieved using pybind11's API (see
+Alternatively, similar results can be achieved using pybind20's API (see
 :doc:`/advanced/pycpp/index` for more details).
 
 .. code-block:: cpp
 
-    #include <pybind11/embed.h>
-    namespace py = pybind11;
+    #include <pybind20/embed.h>
+    namespace py = pybind20;
     using namespace py::literals;
 
     int main() {
@@ -87,10 +87,10 @@ The two approaches can also be combined:
 
 .. code-block:: cpp
 
-    #include <pybind11/embed.h>
+    #include <pybind20/embed.h>
     #include <iostream>
 
-    namespace py = pybind11;
+    namespace py = pybind20;
     using namespace py::literals;
 
     int main() {
@@ -150,8 +150,8 @@ like any other module.
 
 .. code-block:: cpp
 
-    #include <pybind11/embed.h>
-    namespace py = pybind11;
+    #include <pybind20/embed.h>
+    namespace py = pybind20;
 
     PYBIND11_EMBEDDED_MODULE(fast_calc, m) {
         // `m` is a `py::module_` which is used to bind functions and classes
@@ -187,8 +187,8 @@ naturally:
 
 .. code-block:: cpp
 
-    #include <pybind11/embed.h>
-    namespace py = pybind11;
+    #include <pybind20/embed.h>
+    namespace py = pybind20;
 
     PYBIND11_EMBEDDED_MODULE(cpp_module, m) {
         m.attr("a") = 1;
@@ -226,7 +226,7 @@ this, creating a new instance will restart the interpreter. Alternatively, the
 ``initialize_interpreter`` / ``finalize_interpreter`` pair of functions can be used
 to directly set the state at any time.
 
-Modules created with pybind11 can be safely re-initialized after the interpreter
+Modules created with pybind20 can be safely re-initialized after the interpreter
 has been restarted. However, this may not apply to third-party extension modules.
 The issue is that Python itself cannot completely unload extension modules and
 there are several caveats with regard to interpreter restarting. In short, not
@@ -242,7 +242,7 @@ global data. All the details can be found in the CPython documentation.
 
     Do not use the raw CPython API functions ``Py_Initialize`` and
     ``Py_Finalize`` as these do not properly handle the lifetime of
-    pybind11's internal data.
+    pybind20's internal data.
 
 
 .. _subinterp:
@@ -258,9 +258,9 @@ their own Global Interpreter Lock (GIL), which means that running a
 sub-interpreter in a separate thread from the main interpreter can achieve true
 concurrency.
 
-pybind11's sub-interpreter API can be found in ``pybind11/subinterpreter.h``.
+pybind20's sub-interpreter API can be found in ``pybind20/subinterpreter.h``.
 
-pybind11 :class:`subinterpreter` instances can be safely moved and shared between
+pybind20 :class:`subinterpreter` instances can be safely moved and shared between
 threads as needed. However, managing multiple threads and the lifetimes of multiple
 interpreters and their GILs can be challenging.
 Proceed with caution (and lots of testing)!
@@ -293,7 +293,7 @@ when those modules specify a ``multiple_interpreters`` tag. If a module does not
 specify a ``multiple_interpreters`` tag, then Python will report an ``ImportError``
 if it is imported in a sub-interpreter.
 
-pybind11 also has a :class:`scoped_subinterpreter` class, which creates and
+pybind20 also has a :class:`scoped_subinterpreter` class, which creates and
 activates a sub-interpreter when it is constructed, and deactivates and deletes
 it when it goes out of scope.
 
@@ -355,7 +355,7 @@ every time, and does **not** preserve any per-thread interpreter state between
 activations.
 
 For workloads where a single OS thread re-enters one or more sub-interpreters
-many times, pybind11 provides :class:`subinterpreter_thread_state` — an RAII
+many times, pybind20 provides :class:`subinterpreter_thread_state` — an RAII
 object that owns a ``PyThreadState`` and lets you swap it in for the duration
 of each :class:`subinterpreter_scoped_activate` scope without destroying it
 between activations:
@@ -439,10 +439,10 @@ Here is an example showing how to create and activate sub-interpreters:
 .. code-block:: cpp
 
     #include <iostream>
-    #include <pybind11/embed.h>
-    #include <pybind11/subinterpreter.h>
+    #include <pybind20/embed.h>
+    #include <pybind20/subinterpreter.h>
 
-    namespace py = pybind11;
+    namespace py = pybind20;
 
     PYBIND11_EMBEDDED_MODULE(printer, m, py::multiple_interpreters::per_interpreter_gil()) {
         m.def("which", [](const std::string& when) {

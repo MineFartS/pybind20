@@ -70,13 +70,13 @@ def test_cross_module_gil_inner_custom_acquired():
 
 def test_cross_module_gil_inner_pybind11_released():
     """Makes sure that the GIL can be acquired/released by another module
-    from a GIL-released state using pybind11 locking logic."""
+    from a GIL-released state using pybind20 locking logic."""
     m.test_cross_module_gil_inner_pybind11_released()
 
 
 def test_cross_module_gil_inner_pybind11_acquired():
     """Makes sure that the GIL can be acquired/acquired by another module
-    from a GIL-acquired state using pybind11 locking logic."""
+    from a GIL-acquired state using pybind20 locking logic."""
     m.test_cross_module_gil_inner_pybind11_acquired()
 
 
@@ -97,14 +97,14 @@ def test_cross_module_gil_nested_custom_acquired():
 @pytest.mark.skipif(sys.platform.startswith("emscripten"), reason="Requires threads")
 def test_cross_module_gil_nested_pybind11_released():
     """Makes sure that the GIL can be nested acquired/released by another module
-    from a GIL-released state using pybind11 locking logic."""
+    from a GIL-released state using pybind20 locking logic."""
     m.test_cross_module_gil_nested_pybind11_released()
 
 
 @pytest.mark.skipif(sys.platform.startswith("emscripten"), reason="Requires threads")
 def test_cross_module_gil_nested_pybind11_acquired():
     """Makes sure that the GIL can be nested acquired/acquired by another module
-    from a GIL-acquired state using pybind11 locking logic."""
+    from a GIL-acquired state using pybind20 locking logic."""
     m.test_cross_module_gil_nested_pybind11_acquired()
 
 

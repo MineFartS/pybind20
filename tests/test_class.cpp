@@ -10,11 +10,11 @@
 #if defined(__INTEL_COMPILER) && __cplusplus >= 201703L
 // Intel compiler requires a separate header file to support aligned new operators
 // and does not set the __cpp_aligned_new feature macro.
-// This header needs to be included before pybind11.
+// This header needs to be included before pybind20.
 #    include <aligned_new>
 #endif
 
-#include <pybind11/stl.h>
+#include <pybind20/stl.h>
 
 #include "constructor_stats.h"
 #include "local_bindings.h"
@@ -229,7 +229,7 @@ TEST_SUBMODULE(class_, m) {
     // test_type
     m.def("check_type", [](int category) {
         // Currently not supported (via a fail at compile time)
-        // See https://github.com/pybind/pybind11/issues/2486
+        // See https://github.com/pybind/pybind20/issues/2486
         // if (category == 2)
         //     return py::type::of<int>();
         if (category == 1) {

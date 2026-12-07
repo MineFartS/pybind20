@@ -2,13 +2,13 @@ cmake_minimum_required(VERSION 3.15...4.2)
 
 project(test_subdirectory_function CXX)
 
-# Allow PYTHON_EXECUTABLE if in FINDPYTHON mode and building pybind11's tests
+# Allow PYTHON_EXECUTABLE if in FINDPYTHON mode and building pybind20's tests
 # (makes transition easier while we support both modes).
 if(DEFINED PYTHON_EXECUTABLE AND NOT DEFINED Python_EXECUTABLE)
   set(Python_EXECUTABLE "${PYTHON_EXECUTABLE}")
 endif()
 
-add_subdirectory("${pybind11_SOURCE_DIR}" pybind11)
+add_subdirectory("${pybind11_SOURCE_DIR}" pybind20)
 pybind11_add_module(test_subdirectory_function ../main.cpp)
 set_target_properties(test_subdirectory_function PROPERTIES OUTPUT_NAME test_cmake_build)
 

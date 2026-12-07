@@ -106,15 +106,15 @@ struct type_caster<DestructionTester> {
 } // namespace detail
 } // namespace PYBIND11_NAMESPACE
 
-// Define type caster outside of `pybind11::detail` and then alias it.
+// Define type caster outside of `pybind20::detail` and then alias it.
 namespace other_lib {
 struct MyType {};
 // Corrupt `py` shorthand alias for surrounding context.
 namespace py {}
-// Corrupt unqualified relative `pybind11` namespace.
+// Corrupt unqualified relative `pybind20` namespace.
 namespace PYBIND11_NAMESPACE {}
 // Correct alias.
-namespace py_ = ::pybind11;
+namespace py_ = ::pybind20;
 // Define caster. This is effectively no-op, we only ensure it compiles and we
 // don't have any symbol collision when using macro mixin.
 struct my_caster {

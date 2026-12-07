@@ -1,9 +1,9 @@
-#include <pybind11/functional.h>
-#include <pybind11/pybind11.h>
+#include <pybind20/functional.h>
+#include <pybind20/pybind20.h>
 
 #include "pybind11_tests.h"
 
-namespace py = pybind11;
+namespace py = pybind20;
 
 namespace {
 
@@ -13,7 +13,7 @@ struct SpecialReturn {
 
 } // namespace
 
-namespace pybind11 {
+namespace pybind20 {
 namespace detail {
 namespace type_caster_std_function_specializations {
 
@@ -35,7 +35,7 @@ struct func_wrapper<SpecialReturn, Args...> : func_wrapper_base {
 
 } // namespace type_caster_std_function_specializations
 } // namespace detail
-} // namespace pybind11
+} // namespace pybind20
 
 TEST_SUBMODULE(type_caster_std_function_specializations, m) {
     py::class_<SpecialReturn>(m, "SpecialReturn")

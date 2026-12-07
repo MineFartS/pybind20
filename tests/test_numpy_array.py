@@ -25,10 +25,10 @@ def test_dtypes():
     # - Concrete sizes.
     for check in m.get_concrete_dtype_checks():
         print(check)
-        assert check.numpy == check.pybind11, check
-        if check.numpy.num != check.pybind11.num:
+        assert check.numpy == check.pybind20, check
+        if check.numpy.num != check.pybind20.num:
             print(
-                f"NOTE: typenum mismatch for {check}: {check.numpy.num} != {check.pybind11.num}"
+                f"NOTE: typenum mismatch for {check}: {check.numpy.num} != {check.pybind20.num}"
             )
 
 
@@ -475,11 +475,11 @@ def test_array_unchecked_dyn_dims():
 def test_array_failure():
     with pytest.raises(ValueError) as excinfo:
         m.array_fail_test()
-    assert str(excinfo.value) == "cannot create a pybind11::array from a nullptr"
+    assert str(excinfo.value) == "cannot create a pybind20::array from a nullptr"
 
     with pytest.raises(ValueError) as excinfo:
         m.array_t_fail_test()
-    assert str(excinfo.value) == "cannot create a pybind11::array_t from a nullptr"
+    assert str(excinfo.value) == "cannot create a pybind20::array_t from a nullptr"
 
     with pytest.raises(ValueError) as excinfo:
         m.array_fail_test_negative_size()

@@ -222,7 +222,7 @@ def test_static_cls():
 
 
 def test_metaclass_override():
-    """Overriding pybind11's default metaclass changes the behavior of `static_property`"""
+    """Overriding pybind20's default metaclass changes the behavior of `static_property`"""
 
     assert type(m.ExampleMandA).__name__ == "pybind11_type"
     assert type(m.MetaclassOverride).__name__ == "type"
@@ -538,7 +538,7 @@ def test_noexcept_base():
     """Test issue #2234: binding noexcept methods inherited from an unregistered base class.
 
     In C++17 noexcept is part of the function type, so &Derived::noexcept_method resolves
-    to a Base member-function pointer with noexcept specifier.  pybind11 must use the Derived
+    to a Base member-function pointer with noexcept specifier.  pybind20 must use the Derived
     type as `self`, not the Base type, otherwise the call raises TypeError at runtime.
 
     Covers all four new cpp_function constructor specialisations:

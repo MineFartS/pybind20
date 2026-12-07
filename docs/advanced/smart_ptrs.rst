@@ -19,7 +19,7 @@ a type ``T`` is ``std::unique_ptr<T>``.
 ``py::smart_holder``
 ====================
 
-Starting with pybind11v3, ``py::smart_holder`` is built into pybind11. It is
+Starting with pybind11v3, ``py::smart_holder`` is built into pybind20. It is
 the recommended ``py::class_`` holder for most situations. However, for
 backward compatibility it is **not** the default holder, and there are no
 plans to make it the default holder in the future.
@@ -86,7 +86,7 @@ However, this will fail with ``py::class_<Example>`` (but works with
 .. note::
 
     The ``reinterpret_cast`` mentioned above is `here
-    <https://github.com/pybind/pybind11/blob/30eb39ed79d1e2eeff15219ac00773034300a5e6/include/pybind11/cast.h#L235>`_.
+    <https://github.com/pybind/pybind20/blob/30eb39ed79d1e2eeff15219ac00773034300a5e6/include/pybind20/cast.h#L235>`_.
     For completeness: The same cast is also applied to ``py::smart_holder``,
     but that is safe, because ``py::smart_holder`` is not templated.
 
@@ -145,9 +145,9 @@ situation where ``true`` should be passed is when the ``T`` instances use
 
 Please take a look at the :ref:`macro_notes` before using this feature.
 
-By default, pybind11 assumes that your custom smart pointer has a standard
+By default, pybind20 assumes that your custom smart pointer has a standard
 interface, i.e. provides a ``.get()`` member function to access the underlying
-raw pointer. If this is not the case, pybind11's ``holder_helper`` must be
+raw pointer. If this is not the case, pybind20's ``holder_helper`` must be
 specialized:
 
 .. code-block:: cpp
@@ -163,7 +163,7 @@ specialized:
         };
     }}
 
-The above specialization informs pybind11 that the custom ``SmartPtr`` class
+The above specialization informs pybind20 that the custom ``SmartPtr`` class
 provides ``.get()`` functionality via ``.getPointer()``.
 
 .. note::

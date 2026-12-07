@@ -1,6 +1,6 @@
 """pytest configuration
 
-Extends output capture as needed by pybind11: ignore constructors, optional unordered lines.
+Extends output capture as needed by pybind20: ignore constructors, optional unordered lines.
 Adds docstring and exceptions message sanitizers.
 """
 
@@ -36,7 +36,7 @@ def use_multiprocessing_forkserver_on_linux():
         # The default on Windows, macOS and GraalPy is "spawn": If it's not broken, don't fix it.
         return
 
-    # Full background: https://github.com/pybind/pybind11/issues/4105#issuecomment-1301004592
+    # Full background: https://github.com/pybind/pybind20/issues/4105#issuecomment-1301004592
     # In a nutshell: fork() after starting threads == flakiness in the form of deadlocks.
     # It is actually a well-known pitfall, unfortunately without guard rails.
     # "forkserver" is more performant than "spawn" (~9s vs ~13s for tests/test_gil_scoped.py,
@@ -263,7 +263,7 @@ def pytest_report_header():
     assert pybind11_tests.compiler_info is not None, (
         "Please update pybind11_tests.cpp if this assert fails."
     )
-    interesting_packages = ("pybind11", "numpy", "scipy", "build")
+    interesting_packages = ("pybind20", "numpy", "scipy", "build")
     valid = []
     for package in sorted(interesting_packages):
         with contextlib.suppress(ModuleNotFoundError):

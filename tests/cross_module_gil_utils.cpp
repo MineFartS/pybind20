@@ -10,23 +10,23 @@
 #    undef PYBIND11_INTERNALS_VERSION
 #endif
 #define PYBIND11_INTERNALS_VERSION 21814642 // Ensure this module has its own `internals` instance.
-#include <pybind11/pybind11.h>
+#include <pybind20/pybind20.h>
 
 #include <cstdint>
 #include <string>
 #include <thread>
 
-// This file mimics a DSO that makes pybind11 calls but does not define a
+// This file mimics a DSO that makes pybind20 calls but does not define a
 // PYBIND11_MODULE. The purpose is to test that such a DSO can create a
 // py::gil_scoped_acquire when the running thread is in a GIL-released state.
 //
 // Note that we define a Python module here for convenience, but in general
 // this need not be the case. The typical scenario would be a DSO that implements
-// shared logic used internally by multiple pybind11 modules.
+// shared logic used internally by multiple pybind20 modules.
 
 namespace {
 
-namespace py = pybind11;
+namespace py = pybind20;
 
 void gil_acquire() { py::gil_scoped_acquire gil; }
 

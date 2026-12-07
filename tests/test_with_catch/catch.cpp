@@ -1,7 +1,7 @@
 // The Catch implementation is compiled here. This is a standalone
 // translation unit to avoid recompiling it for every test change.
 
-#include <pybind11/embed.h>
+#include <pybind20/embed.h>
 
 #include <chrono>
 #include <csignal>
@@ -29,7 +29,7 @@ PYBIND11_WARNING_DISABLE_MSVC(4996)
 
 #include <catch.hpp>
 
-namespace py = pybind11;
+namespace py = pybind20;
 
 // Simple progress reporter that prints a line per test case.
 namespace {

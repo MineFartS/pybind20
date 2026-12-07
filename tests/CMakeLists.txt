@@ -1,4 +1,4 @@
-# CMakeLists.txt -- Build system for the pybind11 test suite
+# CMakeLists.txt -- Build system for the pybind20 test suite
 #
 # Copyright (c) 2015 Wenzel Jakob <wenzel@inf.ethz.ch>
 #
@@ -85,7 +85,7 @@ if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
   if(SKBUILD)
     add_subdirectory(.. pybind11_src)
   else()
-    find_package(pybind11 REQUIRED CONFIG)
+    find_package(pybind20 REQUIRED CONFIG)
   endif()
 endif()
 
@@ -211,7 +211,7 @@ if(PYBIND11_TEST_FILTER)
 endif()
 
 # Skip tests for CUDA check:
-# /pybind11/tests/test_constants_and_functions.cpp(125):
+# /pybind20/tests/test_constants_and_functions.cpp(125):
 #   error: incompatible exception specifications
 if(PYBIND11_CUDA_TESTS)
   pybind11_filter_tests(
@@ -662,7 +662,7 @@ add_custom_target(
 # Add a check target to run all the tests, starting with pytest (we add dependencies to this below)
 add_custom_target(check DEPENDS pytest)
 
-# The remaining tests only apply when being built as part of the pybind11 project, but not if the
+# The remaining tests only apply when being built as part of the pybind20 project, but not if the
 # tests are being built independently.
 if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
   return()

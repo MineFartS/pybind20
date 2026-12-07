@@ -1,7 +1,7 @@
-#include "pybind11/pybind11.h"
+#include "pybind20/pybind20.h"
 #include "catch.hpp"
 
-namespace py = pybind11;
+namespace py = pybind20;
 
 // 2 is chosen because it is the smallest number (keeping tests short)
 // where we can create non-empty vectors whose size is the inline size

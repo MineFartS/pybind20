@@ -144,7 +144,7 @@ py::object CastUnusualOpRefConstRef(const LocalUnusualOpRef &cref) { return py::
 py::object CastUnusualOpRefMovable(LocalUnusualOpRef &&mvbl) { return py::cast(std::move(mvbl)); }
 
 TEST_SUBMODULE(class_sh_basic, m) {
-    namespace py = pybind11;
+    namespace py = pybind20;
 
     py::classh<atyp>(m, "atyp").def(py::init<>()).def(py::init([](const std::string &mtxt) {
         atyp obj;
@@ -233,7 +233,7 @@ TEST_SUBMODULE(class_sh_basic, m) {
     m.def(
         "rtrn_uq_automatic_reference",
         []() { return std::unique_ptr<atyp>(new atyp("rtrn_uq_automatic_reference")); },
-        pybind11::return_value_policy::automatic_reference);
+        pybind20::return_value_policy::automatic_reference);
 
     m.def("pass_shared_ptr_ptr", [](std::shared_ptr<atyp> *) {});
 

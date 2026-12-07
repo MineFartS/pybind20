@@ -7,14 +7,14 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/stl.h>
+#include <pybind20/stl.h>
 
 #include "pybind11_tests.h"
 
 struct Animal {
     // Make this type also a "standard" polymorphic type, to confirm that
     // specializing polymorphic_type_hook using enable_if_t still works
-    // (https://github.com/pybind/pybind11/pull/2016/).
+    // (https://github.com/pybind/pybind20/pull/2016/).
     virtual ~Animal() = default;
 
     Animal(const Animal &) = delete;

@@ -7,8 +7,8 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/numpy.h>
-#include <pybind11/stl_bind.h>
+#include <pybind20/numpy.h>
+#include <pybind20/stl_bind.h>
 
 #include "pybind11_tests.h"
 
@@ -150,10 +150,10 @@ public:
 };
 
 /*
- * Pybind11 does not catch more complicated recursion schemes, such as mutual
+ * Pybind20 does not catch more complicated recursion schemes, such as mutual
  * recursion.
  * In that case custom recursive_container_traits specializations need to be added,
- * thus manually telling pybind11 about the recursion.
+ * thus manually telling pybind20 about the recursion.
  */
 struct MutuallyRecursiveContainerPairMV;
 struct MutuallyRecursiveContainerPairVM;
@@ -161,7 +161,7 @@ struct MutuallyRecursiveContainerPairVM;
 struct MutuallyRecursiveContainerPairMV : std::map<int, MutuallyRecursiveContainerPairVM> {};
 struct MutuallyRecursiveContainerPairVM : std::vector<MutuallyRecursiveContainerPairMV> {};
 
-namespace pybind11 {
+namespace pybind20 {
 namespace detail {
 template <typename SFINAE>
 struct recursive_container_traits<MutuallyRecursiveContainerPairMV, SFINAE> {
@@ -172,7 +172,7 @@ struct recursive_container_traits<MutuallyRecursiveContainerPairVM, SFINAE> {
     using type_to_check_recursively = recursive_bottom;
 };
 } // namespace detail
-} // namespace pybind11
+} // namespace pybind20
 
 TEST_SUBMODULE(stl_binders, m) {
     // test_vector_int

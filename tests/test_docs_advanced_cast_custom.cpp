@@ -15,7 +15,7 @@ Point2D negate(const Point2D &point) { return Point2D{-point.x, -point.y}; }
 
 } // namespace user_space
 
-namespace pybind11 {
+namespace pybind20 {
 namespace detail {
 
 template <>
@@ -63,7 +63,7 @@ struct type_caster<user_space::Point2D> {
 };
 
 } // namespace detail
-} // namespace pybind11
+} // namespace pybind20
 
 // Bind the negate function
 TEST_SUBMODULE(docs_advanced_cast_custom, m) { m.def("negate", user_space::negate); }

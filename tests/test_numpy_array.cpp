@@ -7,8 +7,8 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/numpy.h>
-#include <pybind11/stl.h>
+#include <pybind20/numpy.h>
+#include <pybind20/stl.h>
 
 #include "pybind11_tests.h"
 
@@ -19,7 +19,7 @@
 // Size / dtype checks.
 struct DtypeCheck {
     py::dtype numpy;
-    py::dtype pybind11;
+    py::dtype pybind20;
 };
 
 template <typename T>
@@ -27,7 +27,7 @@ DtypeCheck get_dtype_check(const char *name) {
     py::module_ np = py::module_::import("numpy");
     DtypeCheck check{};
     check.numpy = np.attr("dtype")(np.attr(name));
-    check.pybind11 = py::dtype::of<T>();
+    check.pybind20 = py::dtype::of<T>();
     return check;
 }
 
@@ -219,9 +219,9 @@ TEST_SUBMODULE(numpy_array, sm) {
     // test_dtypes
     py::class_<DtypeCheck>(sm, "DtypeCheck")
         .def_readonly("numpy", &DtypeCheck::numpy)
-        .def_readonly("pybind11", &DtypeCheck::pybind11)
+        .def_readonly("pybind20", &DtypeCheck::pybind20)
         .def("__repr__", [](const DtypeCheck &self) {
-            return py::str("<DtypeCheck numpy={} pybind11={}>").format(self.numpy, self.pybind11);
+            return py::str("<DtypeCheck numpy={} pybind20={}>").format(self.numpy, self.pybind20);
         });
     sm.def("get_concrete_dtype_checks", &get_concrete_dtype_checks);
 

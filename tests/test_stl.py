@@ -539,14 +539,14 @@ def test_stl_pass_by_pointer(msg):
 
 def test_missing_header_message():
     """Trying convert `list` to a `std::vector`, or vice versa, without including
-    <pybind11/stl.h> should result in a helpful suggestion in the error message"""
+    <pybind20/stl.h> should result in a helpful suggestion in the error message"""
     import pybind11_cross_module_tests as cm
 
     expected_message = (
-        "Did you forget to `#include <pybind11/stl.h>`? Or <pybind11/complex.h>,\n"
-        "<pybind11/functional.h>, <pybind11/chrono.h>, etc. Some automatic\n"
+        "Did you forget to `#include <pybind20/stl.h>`? Or <pybind20/complex.h>,\n"
+        "<pybind20/functional.h>, <pybind20/chrono.h>, etc. Some automatic\n"
         "conversions are optional and require extra headers to be included\n"
-        "when compiling your pybind11 module."
+        "when compiling your pybind20 module."
     )
 
     with pytest.raises(TypeError) as excinfo:
@@ -643,7 +643,7 @@ def test_pass_std_set_int():
 
 def test_set_caster_dict_keys_failure():
     dict_keys = {1: None, 2.0: None, 3: None}.keys()
-    # The asserts does not really exercise anything in pybind11, but if one of
+    # The asserts does not really exercise anything in pybind20, but if one of
     # them fails in some future version of Python, the set_caster load
     # implementation may need to be revisited.
     assert tuple(dict_keys) == (1, 2.0, 3)

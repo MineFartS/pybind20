@@ -7,7 +7,7 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/functional.h>
+#include <pybind20/functional.h>
 
 #include "constructor_stats.h"
 #include "pybind11_tests.h"
@@ -138,8 +138,8 @@ TEST_SUBMODULE(callbacks, m) {
     };
 
     m.def("test_cpp_callable_cleanup", []() {
-        // Related issue: https://github.com/pybind/pybind11/issues/3228
-        // Related PR: https://github.com/pybind/pybind11/pull/3229
+        // Related issue: https://github.com/pybind/pybind20/issues/3228
+        // Related PR: https://github.com/pybind/pybind20/pull/3229
         py::list alive_counts;
         ConstructorStats &stat = ConstructorStats::get<CppCallable>();
         alive_counts.append(stat.alive());

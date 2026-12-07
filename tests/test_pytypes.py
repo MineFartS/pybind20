@@ -488,7 +488,7 @@ def test_non_converting_constructors():
 
 
 def test_pybind11_str_raw_str():
-    # specifically to exercise pybind11::str::raw_str
+    # specifically to exercise pybind20::str::raw_str
     cvt = m.convert_to_pybind11_str
     assert cvt("Str") == "Str"
     assert cvt(b"Bytes") == "b'Bytes'"

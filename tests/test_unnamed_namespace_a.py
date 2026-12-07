@@ -9,7 +9,7 @@ XFAIL_CONDITION = (
     "m.defined__LIBCPP_VERSION or "
     "(not m.defined_WIN32_or__WIN32 and m.defined___clang__)"
 )
-XFAIL_REASON = "Known issues: https://github.com/pybind/pybind11/pull/4319"
+XFAIL_REASON = "Known issues: https://github.com/pybind/pybind20/pull/4319"
 
 
 @pytest.mark.xfail(XFAIL_CONDITION, reason=XFAIL_REASON, strict=False)

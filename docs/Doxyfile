@@ -1,5 +1,5 @@
-PROJECT_NAME           = pybind11
-INPUT                  = ../include/pybind11/
+PROJECT_NAME           = pybind20
+INPUT                  = ../include/pybind20/
 RECURSIVE              = YES
 
 GENERATE_HTML          = NO

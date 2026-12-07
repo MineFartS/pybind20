@@ -19,7 +19,7 @@ static bool s_dynamic_attr_capsule_freed = false;
 
 #if !defined(PYBIND11_OVERLOAD_CAST)
 template <typename... Args>
-using overload_cast_ = pybind11::detail::overload_cast_impl<Args...>;
+using overload_cast_ = pybind20::detail::overload_cast_impl<Args...>;
 #endif
 
 class ExampleMandA {
@@ -515,7 +515,7 @@ TEST_SUBMODULE(methods_and_attributes, m) {
     // test_dynamic_attr_dealloc_frees_dict_contents
     // Regression test: pybind11_object_dealloc() must call PyObject_ClearManagedDict()
     // before tp_free() so that objects stored in a py::dynamic_attr() instance __dict__
-    // have their refcounts decremented when the pybind11 object is freed. On Python 3.14+
+    // have their refcounts decremented when the pybind20 object is freed. On Python 3.14+
     // tp_free no longer implicitly clears the managed dict, causing permanent leaks.
     m.def("make_dynamic_attr_with_capsule", []() -> py::object {
         s_dynamic_attr_capsule_freed = false;

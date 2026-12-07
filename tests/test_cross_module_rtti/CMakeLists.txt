@@ -47,7 +47,7 @@ target_link_libraries(test_cross_module_rtti_bindings
 add_executable(test_cross_module_rtti_main catch.cpp test_cross_module_rtti.cpp)
 target_link_libraries(
   test_cross_module_rtti_main PUBLIC test_cross_module_rtti_lib::test_cross_module_rtti_lib
-                                     pybind11::embed Catch2::Catch2)
+                                     pybind20::embed Catch2::Catch2)
 
 # Ensure that we have built the python bindings since we load them in main
 add_dependencies(test_cross_module_rtti_main test_cross_module_rtti_bindings)

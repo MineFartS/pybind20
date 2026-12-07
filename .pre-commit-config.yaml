@@ -147,7 +147,7 @@ repos:
   rev: "v4.0.6"
   hooks:
   - id: pylint
-    files: ^pybind11
+    files: ^pybind20
 
 # Check schemas on some of our YAML files
 - repo: https://github.com/python-jsonschema/check-jsonschema

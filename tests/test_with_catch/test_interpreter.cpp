@@ -1,6 +1,6 @@
-#include <pybind11/critical_section.h>
-#include <pybind11/embed.h>
-#include <pybind11/pybind11.h>
+#include <pybind20/critical_section.h>
+#include <pybind20/embed.h>
+#include <pybind20/pybind20.h>
 
 // Silence MSVC C++17 deprecation warning from Catch regarding std::uncaught_exceptions (up to
 // catch 2.0.1; this should be fixed in the next catch release after 2.0.1).
@@ -15,7 +15,7 @@ PYBIND11_WARNING_DISABLE_MSVC(4996)
 #include <thread>
 #include <utility>
 
-namespace py = pybind11;
+namespace py = pybind20;
 using namespace py::literals;
 
 size_t get_sys_path_size() {
@@ -314,7 +314,7 @@ TEST_CASE("Restart the interpreter") {
     // Internals are deleted after a restart.
     REQUIRE_FALSE(has_state_dict_internals_obj());
     REQUIRE(get_details_as_uintptr() == 0);
-    pybind11::detail::get_internals();
+    pybind20::detail::get_internals();
     REQUIRE(has_state_dict_internals_obj());
     REQUIRE(get_details_as_uintptr() != 0);
     REQUIRE(get_details_as_uintptr()
@@ -492,18 +492,18 @@ TEST_CASE("sys.argv gets initialized properly") {
 }
 
 TEST_CASE("make_iterator can be called before then after finalizing an interpreter") {
-    // Reproduction of issue #2101 (https://github.com/pybind/pybind11/issues/2101)
+    // Reproduction of issue #2101 (https://github.com/pybind/pybind20/issues/2101)
     py::finalize_interpreter();
 
     std::vector<int> container;
     {
-        pybind11::scoped_interpreter g;
-        auto iter = pybind11::make_iterator(container.begin(), container.end());
+        pybind20::scoped_interpreter g;
+        auto iter = pybind20::make_iterator(container.begin(), container.end());
     }
 
     REQUIRE_NOTHROW([&]() {
-        pybind11::scoped_interpreter g;
-        auto iter = pybind11::make_iterator(container.begin(), container.end());
+        pybind20::scoped_interpreter g;
+        auto iter = pybind20::make_iterator(container.begin(), container.end());
     }());
 
     py::initialize_interpreter();

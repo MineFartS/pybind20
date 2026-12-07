@@ -1,4 +1,4 @@
-#include <pybind11/critical_section.h>
+#include <pybind20/critical_section.h>
 
 #include "pybind11_tests.h"
 

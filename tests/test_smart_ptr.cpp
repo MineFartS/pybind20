@@ -357,7 +357,7 @@ struct ElementList {
 // ref<T> is a wrapper for 'Object' which uses intrusive reference counting
 // It is always possible to construct a ref<T> from an Object* pointer without
 // possible inconsistencies, hence the 'true' argument at the end.
-// Make pybind11 aware of the non-standard getter member function
+// Make pybind20 aware of the non-standard getter member function
 namespace PYBIND11_NAMESPACE {
 namespace detail {
 template <typename T>

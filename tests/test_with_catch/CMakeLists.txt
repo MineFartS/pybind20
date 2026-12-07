@@ -37,7 +37,7 @@ add_executable(test_with_catch catch.cpp test_args_convert_vector.cpp test_argum
                                test_interpreter.cpp test_subinterpreter.cpp)
 pybind11_enable_warnings(test_with_catch)
 
-target_link_libraries(test_with_catch PRIVATE pybind11::embed Catch2::Catch2 Threads::Threads)
+target_link_libraries(test_with_catch PRIVATE pybind20::embed Catch2::Catch2 Threads::Threads)
 
 if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_CURRENT_BINARY_DIR)
   file(COPY test_interpreter.py test_trampoline.py DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")

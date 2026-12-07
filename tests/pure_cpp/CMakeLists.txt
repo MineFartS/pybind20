@@ -10,7 +10,7 @@ endif()
 
 add_executable(smart_holder_poc_test smart_holder_poc_test.cpp)
 pybind11_enable_warnings(smart_holder_poc_test)
-target_link_libraries(smart_holder_poc_test PRIVATE pybind11::headers Catch2::Catch2)
+target_link_libraries(smart_holder_poc_test PRIVATE pybind20::headers Catch2::Catch2)
 
 add_custom_target(
   test_pure_cpp

@@ -7,8 +7,8 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/stl.h>
-#include <pybind11/typing.h>
+#include <pybind20/stl.h>
+#include <pybind20/typing.h>
 
 #include "pybind11_tests.h"
 
@@ -50,14 +50,14 @@ class float_ : public py::object {
 };
 } // namespace external
 
-namespace pybind11 {
+namespace pybind20 {
 namespace detail {
 template <>
 struct handle_type_name<external::float_> {
     static constexpr auto name = const_name("float");
 };
 } // namespace detail
-} // namespace pybind11
+} // namespace pybind20
 
 namespace implicit_conversion_from_0_to_handle {
 // Uncomment to trigger compiler error. Note: Before PR #4008 this used to compile successfully.
@@ -150,7 +150,7 @@ struct RealNumber {
     double value;
 };
 
-namespace pybind11 {
+namespace pybind20 {
 namespace detail {
 
 template <>
@@ -175,7 +175,7 @@ struct type_caster<RealNumber> {
 };
 
 } // namespace detail
-} // namespace pybind11
+} // namespace pybind20
 
 TEST_SUBMODULE(pytypes, m) {
     m.def("obj_class_name", [](py::handle obj) { return py::detail::obj_class_name(obj.ptr()); });
@@ -730,7 +730,7 @@ TEST_SUBMODULE(pytypes, m) {
     m.def("weakref_from_object_and_function",
           [](py::object o, py::function f) { return py::weakref(std::move(o), std::move(f)); });
 
-// See PR #3263 for background (https://github.com/pybind/pybind11/pull/3263):
+// See PR #3263 for background (https://github.com/pybind/pybind20/pull/3263):
 // pytypes.h could be changed to enforce the "most correct" user code below, by removing
 // `const` from iterator `reference` using type aliases, but that will break existing
 // user code.
@@ -773,7 +773,7 @@ TEST_SUBMODULE(pytypes, m) {
 
 #undef PYBIND11_AUTO_IT
 
-    // Tests below this line are for pybind11 IMPLEMENTATION DETAILS:
+    // Tests below this line are for pybind20 IMPLEMENTATION DETAILS:
 
     m.def("sequence_item_get_ssize_t", [](const py::object &o) {
         return py::detail::accessor_policies::sequence_item::get(o, (py::ssize_t) 1);
@@ -1050,9 +1050,9 @@ TEST_SUBMODULE(pytypes, m) {
     struct foo2 {};
     struct foo3 {};
 
-    pybind11::class_<foo_t>(m, "foo");
-    pybind11::class_<foo2>(m, "foo2");
-    pybind11::class_<foo3>(m, "foo3");
+    pybind20::class_<foo_t>(m, "foo");
+    pybind20::class_<foo2>(m, "foo2");
+    pybind20::class_<foo3>(m, "foo3");
     m.attr_with_type_hint<foo_t>("foo") = foo_t{};
 
     m.attr_with_type_hint<py::typing::Union<foo_t, foo2, foo3>>("foo_union") = foo_t{};

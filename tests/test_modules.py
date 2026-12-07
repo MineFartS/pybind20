@@ -78,7 +78,7 @@ def test_reimport():
 
     del sys.modules["pybind11_tests"]
 
-    # exercise pybind11::detail::get_cached_module()
+    # exercise pybind20::detail::get_cached_module()
     import pybind11_tests as y
 
     assert x is y
@@ -89,13 +89,13 @@ def test_reimport():
     reason="TODO should be fixed on GraalPy side (failure was introduced by pr #5782)",
 )
 def test_pydoc():
-    """Pydoc needs to be able to provide help() for everything inside a pybind11 module"""
+    """Pydoc needs to be able to provide help() for everything inside a pybind20 module"""
     import pydoc
 
     import pybind11_tests
 
     assert pybind11_tests.__name__ == "pybind11_tests"
-    assert pybind11_tests.__doc__ == "pybind11 test module"
+    assert pybind11_tests.__doc__ == "pybind20 test module"
     assert pydoc.text.docmodule(pybind11_tests)
 
 
@@ -115,7 +115,7 @@ def test_duplicate_registration():
 def test_builtin_key_type():
     """Test that all the keys in the builtin modules have type str.
 
-    Previous versions of pybind11 would add a unicode key in python 2.
+    Previous versions of pybind20 would add a unicode key in python 2.
     """
     assert all(type(k) == str for k in dir(builtins))
 

@@ -231,7 +231,7 @@ def test_exercise_import_or_getattr_bad_enum_attr():
 
 def test_native_enum_data_missing_finalize_error_message():
     msg = m.native_enum_data_missing_finalize_error_message("Fake")
-    assert msg == 'pybind11::native_enum<...>("Fake", ...): MISSING .finalize()'
+    assert msg == 'pybind20::native_enum<...>("Fake", ...): MISSING .finalize()'
 
 
 @pytest.mark.parametrize(
@@ -250,7 +250,7 @@ def test_native_enum_double_finalize():
         m.native_enum_double_finalize(m)
     assert (
         str(excinfo.value)
-        == 'pybind11::native_enum<...>("fake_native_enum_double_finalize"): DOUBLE finalize'
+        == 'pybind20::native_enum<...>("fake_native_enum_double_finalize"): DOUBLE finalize'
     )
 
 
@@ -259,7 +259,7 @@ def test_native_enum_value_after_finalize():
         m.native_enum_value_after_finalize(m)
     assert (
         str(excinfo.value)
-        == 'pybind11::native_enum<...>("fake_native_enum_value_after_finalize"): value after finalize'
+        == 'pybind20::native_enum<...>("fake_native_enum_value_after_finalize"): value after finalize'
     )
 
 
@@ -268,7 +268,7 @@ def test_double_registration_native_enum():
         m.double_registration_native_enum(m)
     assert (
         str(excinfo.value)
-        == 'pybind11::native_enum<...>("fake_double_registration_native_enum") is already registered!'
+        == 'pybind20::native_enum<...>("fake_double_registration_native_enum") is already registered!'
     )
 
 
@@ -278,7 +278,7 @@ def test_native_enum_name_clash():
         m.native_enum_name_clash(m)
     assert (
         str(excinfo.value)
-        == 'pybind11::native_enum<...>("fake_native_enum_name_clash"):'
+        == 'pybind20::native_enum<...>("fake_native_enum_name_clash"):'
         " an object with that name is already defined"
     )
 
@@ -289,7 +289,7 @@ def test_native_enum_value_name_clash():
         m.native_enum_value_name_clash(m)
     assert (
         str(excinfo.value)
-        == 'pybind11::native_enum<...>("fake_native_enum_value_name_clash")'
+        == 'pybind20::native_enum<...>("fake_native_enum_value_name_clash")'
         '.value("fake_native_enum_value_name_clash_x"):'
         " an object with that name is already defined"
     )
@@ -300,8 +300,8 @@ def test_double_registration_enum_before_native_enum():
         m.double_registration_enum_before_native_enum(m)
     assert (
         str(excinfo.value)
-        == 'pybind11::native_enum<...>("fake_enum_first") is already registered'
-        " as a `pybind11::enum_` or `pybind11::class_`!"
+        == 'pybind20::native_enum<...>("fake_enum_first") is already registered'
+        " as a `pybind20::enum_` or `pybind20::class_`!"
     )
 
 
@@ -310,8 +310,8 @@ def test_double_registration_native_enum_before_enum():
         m.double_registration_native_enum_before_enum(m)
     assert (
         str(excinfo.value)
-        == 'pybind11::enum_ "name_must_be_different_to_reach_desired_code_path"'
-        " is already registered as a pybind11::native_enum!"
+        == 'pybind20::enum_ "name_must_be_different_to_reach_desired_code_path"'
+        " is already registered as a pybind20::native_enum!"
     )
 
 
@@ -363,7 +363,7 @@ def test_unregister_native_enum_when_destroyed():
     test_altitude_enum()
     test_altitude_binding()
 
-    # Remove the pybind11 capsule without removing the type; enum is still
+    # Remove the pybind20 capsule without removing the type; enum is still
     # usable but can't be passed to/from bound functions
     del m.altitude.__pybind11_native_enum__
     pytest.gc_collect()

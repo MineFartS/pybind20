@@ -30,8 +30,8 @@ def generate_dummy_code_pybind11(nclasses=10):
         decl += "};\n\n"
         bindings += "        ;\n"
 
-    result = "#include <pybind11/pybind11.h>\n\n"
-    result += "namespace py = pybind11;\n\n"
+    result = "#include <pybind20/pybind20.h>\n\n"
+    result += "namespace py = pybind20;\n\n"
     result += decl + "\n"
     result += "PYBIND11_MODULE(example, m, py::mod_gil_not_used()) {\n"
     result += bindings

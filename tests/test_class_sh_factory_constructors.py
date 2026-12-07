@@ -47,7 +47,7 @@ def test_with_alias_invalid(num_init_args, smart_ptr):
         PyDrvdWithAlias(*((0,) * num_init_args))
     assert (
         str(excinfo.value)
-        == "pybind11::init(): construction failed: returned "
+        == "pybind20::init(): construction failed: returned "
         + smart_ptr
         + " pointee is not an alias instance"
     )

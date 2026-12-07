@@ -7,16 +7,16 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/stl.h>
+#include <pybind20/stl.h>
 
 #include "constructor_stats.h"
 #include "pybind11_tests.h"
 
 #if defined(PYBIND11_HAS_FILESYSTEM) || defined(PYBIND11_HAS_EXPERIMENTAL_FILESYSTEM)
-#    include <pybind11/stl/filesystem.h>
+#    include <pybind20/stl/filesystem.h>
 #endif
 
-#include <pybind11/typing.h>
+#include <pybind20/typing.h>
 
 #include <string>
 #include <vector>
@@ -115,7 +115,7 @@ private:
 };
 
 // This type mimics aspects of boost::optional from old versions of Boost,
-// which exposed a dangling reference bug in Pybind11. Recent versions of
+// which exposed a dangling reference bug in Pybind20. Recent versions of
 // boost::optional, as well as libstdc++'s std::optional, don't seem to be
 // affected by the same issue. This is meant to be a minimal implementation
 // required to reproduce the issue, not fully standard-compliant.
@@ -281,7 +281,7 @@ TEST_SUBMODULE(stl, m) {
         return v;
     });
 
-    pybind11::enum_<EnumType>(m, "EnumType")
+    pybind20::enum_<EnumType>(m, "EnumType")
         .value("kSet", EnumType::kSet)
         .value("kUnset", EnumType::kUnset);
 
@@ -353,8 +353,8 @@ TEST_SUBMODULE(stl, m) {
         .def("member_initialized", &opt_holder::member_initialized);
 
     using opt_props = OptionalProperties<std::optional>;
-    pybind11::class_<opt_props>(m, "OptionalProperties")
-        .def(pybind11::init<>())
+    pybind20::class_<opt_props>(m, "OptionalProperties")
+        .def(pybind20::init<>())
         .def_property_readonly("access_by_ref", &opt_props::access_by_ref)
         .def_property_readonly("access_by_copy", &opt_props::access_by_copy);
 #endif
@@ -384,8 +384,8 @@ TEST_SUBMODULE(stl, m) {
         .def("member_initialized", &opt_exp_holder::member_initialized);
 
     using opt_exp_props = OptionalProperties<std::experimental::optional>;
-    pybind11::class_<opt_exp_props>(m, "OptionalExpProperties")
-        .def(pybind11::init<>())
+    pybind20::class_<opt_exp_props>(m, "OptionalExpProperties")
+        .def(pybind20::init<>())
         .def_property_readonly("access_by_ref", &opt_exp_props::access_by_ref)
         .def_property_readonly("access_by_copy", &opt_exp_props::access_by_copy);
 #endif
@@ -415,8 +415,8 @@ TEST_SUBMODULE(stl, m) {
         .def("member_initialized", &opt_boost_holder::member_initialized);
 
     using opt_boost_props = OptionalProperties<boost::optional>;
-    pybind11::class_<opt_boost_props>(m, "OptionalBoostProperties")
-        .def(pybind11::init<>())
+    pybind20::class_<opt_boost_props>(m, "OptionalBoostProperties")
+        .def(pybind20::init<>())
         .def_property_readonly("access_by_ref", &opt_boost_props::access_by_ref)
         .def_property_readonly("access_by_copy", &opt_boost_props::access_by_copy);
 #endif
@@ -447,8 +447,8 @@ TEST_SUBMODULE(stl, m) {
         .def("member_initialized", &opt_refsensitive_holder::member_initialized);
 
     using opt_refsensitive_props = OptionalProperties<ReferenceSensitiveOptional>;
-    pybind11::class_<opt_refsensitive_props>(m, "OptionalRefSensitiveProperties")
-        .def(pybind11::init<>())
+    pybind20::class_<opt_refsensitive_props>(m, "OptionalRefSensitiveProperties")
+        .def(pybind20::init<>())
         .def_property_readonly("access_by_ref", &opt_refsensitive_props::access_by_ref)
         .def_property_readonly("access_by_copy", &opt_refsensitive_props::access_by_copy);
 
@@ -575,7 +575,7 @@ TEST_SUBMODULE(stl, m) {
     // test_stl_pass_by_pointer
     m.def("stl_pass_by_pointer", [](std::vector<int> *v) { return *v; }, "v"_a = nullptr);
 
-    // #1258: pybind11/stl.h converts string to vector<string>
+    // #1258: pybind20/stl.h converts string to vector<string>
     m.def("func_with_string_or_vector_string_arg_overload",
           [](const std::vector<std::string> &) { return 1; });
     m.def("func_with_string_or_vector_string_arg_overload",

@@ -123,7 +123,7 @@ def test_single_char_arguments():
 
 def test_bytes_to_string():
     """Tests the ability to pass bytes to C++ string-accepting functions.  Note that this is
-    one-way: the only way to return bytes to Python is via the pybind11::bytes class."""
+    one-way: the only way to return bytes to Python is via the pybind20::bytes class."""
     # Issue #816
 
     assert m.strlen(b"hi") == 2
@@ -416,7 +416,7 @@ def test_numpy_int_convert():
 
     # The implicit conversion from np.float32 is undesirable but currently accepted.
     # TODO: Avoid DeprecationWarning in `PyLong_AsLong` (and similar)
-    # https://github.com/pybind/pybind11/issues/3408
+    # https://github.com/pybind/pybind20/issues/3408
     if sys.version_info < (3, 10) and env.CPYTHON:
         with pytest.deprecated_call():
             assert convert(np.float32(3.14159)) == 3
@@ -649,7 +649,7 @@ def test_overload_resolution_float_int():
     int overloads may now match float overloads instead.
     """
     # Test 1: float overload registered first, int second
-    # When passing int(42), pybind11 tries overloads in order:
+    # When passing int(42), pybind20 tries overloads in order:
     # 1. float overload - can int(42) be converted? Yes (with PR #5879 changes)
     # 2. Match! Use float overload (int overload never checked)
     result = m.overload_resolution_test(42)
@@ -670,7 +670,7 @@ def test_overload_resolution_float_int():
     assert m.overload_resolution_strict(42.0) == "float_strict: 42.000000"
 
     # Test 3: complex overload registered first, then float, then int
-    # When passing int(5), pybind11 tries overloads in order:
+    # When passing int(5), pybind20 tries overloads in order:
     # 1. complex overload - can int(5) be converted? Yes (with PR #5879 changes)
     # 2. Match! Use complex overload
     assert m.overload_resolution_complex(5) == "complex: (5.000000, 0.000000)"

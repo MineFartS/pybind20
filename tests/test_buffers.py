@@ -13,7 +13,7 @@ from pybind11_tests import buffers as m
 np = pytest.importorskip("numpy")
 
 if m.long_double_and_double_have_same_size:
-    # Determined by the compiler used to build the pybind11 tests
+    # Determined by the compiler used to build the pybind20 tests
     # (e.g. MSVC gets here, but MinGW might not).
     np_float128 = None
     np_complex256 = None
@@ -241,9 +241,9 @@ def test_buffer_exception():
     assert "for context" in str(excinfo.value.__cause__)
 
 
-@pytest.mark.parametrize("type", ["pybind11", "numpy"])
+@pytest.mark.parametrize("type", ["pybind20", "numpy"])
 def test_c_contiguous_to_pybuffer(type):
-    if type == "pybind11":
+    if type == "pybind20":
         mat = m.Matrix(5, 4)
     elif type == "numpy":
         mat = np.empty((5, 4), dtype=np.float32)
@@ -294,9 +294,9 @@ def test_c_contiguous_to_pybuffer(type):
     assert not info.readonly
 
 
-@pytest.mark.parametrize("type", ["pybind11", "numpy"])
+@pytest.mark.parametrize("type", ["pybind20", "numpy"])
 def test_fortran_contiguous_to_pybuffer(type):
-    if type == "pybind11":
+    if type == "pybind20":
         mat = m.FortranMatrix(5, 4)
     elif type == "numpy":
         mat = np.empty((5, 4), dtype=np.float32, order="F")
@@ -322,9 +322,9 @@ def test_fortran_contiguous_to_pybuffer(type):
     assert not info.readonly
 
 
-@pytest.mark.parametrize("type", ["pybind11", "numpy"])
+@pytest.mark.parametrize("type", ["pybind20", "numpy"])
 def test_discontiguous_to_pybuffer(type):
-    if type == "pybind11":
+    if type == "pybind20":
         mat = m.DiscontiguousMatrix(5, 4, 2, 3)
     elif type == "numpy":
         mat = np.empty((5 * 2, 4 * 3), dtype=np.float32)[::2, ::3]
@@ -341,7 +341,7 @@ def test_discontiguous_to_pybuffer(type):
     assert not info.readonly
 
 
-@pytest.mark.parametrize("type", ["pybind11", "numpy"])
+@pytest.mark.parametrize("type", ["pybind20", "numpy"])
 def test_to_pybuffer_contiguity(type):
     def check_strides(mat):
         # The full block is memset to 0, so fill it with non-zero in real spots.
@@ -352,7 +352,7 @@ def test_to_pybuffer_contiguity(type):
         # If all strides are correct, the exposed buffer should match the input.
         np.testing.assert_array_equal(np.array(mat), expected)
 
-    if type == "pybind11":
+    if type == "pybind20":
         cmat = m.Matrix(5, 4)  # C contiguous.
         fmat = m.FortranMatrix(5, 4)  # Fortran contiguous.
         dmat = m.DiscontiguousMatrix(5, 4, 2, 3)  # Not contiguous.

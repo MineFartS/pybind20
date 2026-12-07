@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "pybind11/detail/struct_smart_holder.h"
+#include "pybind20/detail/struct_smart_holder.h"
 
 PYBIND11_NAMESPACE_BEGIN(PYBIND11_NAMESPACE)
 PYBIND11_NAMESPACE_BEGIN(memory)

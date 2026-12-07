@@ -34,7 +34,7 @@ PKGCONFIG = """\
 prefix=${{pcfiledir}}/../../
 includedir=${{prefix}}/include
 
-Name: pybind11
+Name: pybind20
 Description: Seamless operability between C++11 and Python
 Version: {VERSION}
 Cflags: -I${{includedir}}
@@ -42,88 +42,88 @@ Cflags: -I${{includedir}}
 
 
 main_headers = {
-    "include/pybind11/attr.h",
-    "include/pybind11/buffer_info.h",
-    "include/pybind11/cast.h",
-    "include/pybind11/chrono.h",
-    "include/pybind11/common.h",
-    "include/pybind11/complex.h",
-    "include/pybind11/critical_section.h",
-    "include/pybind11/eigen.h",
-    "include/pybind11/embed.h",
-    "include/pybind11/eval.h",
-    "include/pybind11/functional.h",
-    "include/pybind11/gil.h",
-    "include/pybind11/gil_safe_call_once.h",
-    "include/pybind11/gil_simple.h",
-    "include/pybind11/iostream.h",
-    "include/pybind11/native_enum.h",
-    "include/pybind11/numpy.h",
-    "include/pybind11/operators.h",
-    "include/pybind11/options.h",
-    "include/pybind11/pybind11.h",
-    "include/pybind11/pytypes.h",
-    "include/pybind11/subinterpreter.h",
-    "include/pybind11/stl.h",
-    "include/pybind11/stl_bind.h",
-    "include/pybind11/trampoline_self_life_support.h",
-    "include/pybind11/type_caster_pyobject_ptr.h",
-    "include/pybind11/typing.h",
-    "include/pybind11/warnings.h",
+    "include/pybind20/attr.h",
+    "include/pybind20/buffer_info.h",
+    "include/pybind20/cast.h",
+    "include/pybind20/chrono.h",
+    "include/pybind20/common.h",
+    "include/pybind20/complex.h",
+    "include/pybind20/critical_section.h",
+    "include/pybind20/eigen.h",
+    "include/pybind20/embed.h",
+    "include/pybind20/eval.h",
+    "include/pybind20/functional.h",
+    "include/pybind20/gil.h",
+    "include/pybind20/gil_safe_call_once.h",
+    "include/pybind20/gil_simple.h",
+    "include/pybind20/iostream.h",
+    "include/pybind20/native_enum.h",
+    "include/pybind20/numpy.h",
+    "include/pybind20/operators.h",
+    "include/pybind20/options.h",
+    "include/pybind20/pybind20.h",
+    "include/pybind20/pytypes.h",
+    "include/pybind20/subinterpreter.h",
+    "include/pybind20/stl.h",
+    "include/pybind20/stl_bind.h",
+    "include/pybind20/trampoline_self_life_support.h",
+    "include/pybind20/type_caster_pyobject_ptr.h",
+    "include/pybind20/typing.h",
+    "include/pybind20/warnings.h",
 }
 
 conduit_headers = {
-    "include/pybind11/conduit/README.txt",
-    "include/pybind11/conduit/pybind11_conduit_v1.h",
-    "include/pybind11/conduit/pybind11_platform_abi_id.h",
-    "include/pybind11/conduit/wrap_include_python_h.h",
+    "include/pybind20/conduit/README.txt",
+    "include/pybind20/conduit/pybind11_conduit_v1.h",
+    "include/pybind20/conduit/pybind11_platform_abi_id.h",
+    "include/pybind20/conduit/wrap_include_python_h.h",
 }
 
 detail_headers = {
-    "include/pybind11/detail/argument_vector.h",
-    "include/pybind11/detail/class.h",
-    "include/pybind11/detail/common.h",
-    "include/pybind11/detail/cpp_conduit.h",
-    "include/pybind11/detail/descr.h",
-    "include/pybind11/detail/dynamic_raw_ptr_cast_if_possible.h",
-    "include/pybind11/detail/function_record_pyobject.h",
-    "include/pybind11/detail/function_ref.h",
-    "include/pybind11/detail/holder_caster_foreign_helpers.h",
-    "include/pybind11/detail/init.h",
-    "include/pybind11/detail/internals.h",
-    "include/pybind11/detail/native_enum_data.h",
-    "include/pybind11/detail/pybind11_namespace_macros.h",
-    "include/pybind11/detail/struct_smart_holder.h",
-    "include/pybind11/detail/type_caster_base.h",
-    "include/pybind11/detail/typeid.h",
-    "include/pybind11/detail/using_smart_holder.h",
-    "include/pybind11/detail/value_and_holder.h",
-    "include/pybind11/detail/exception_translation.h",
+    "include/pybind20/detail/argument_vector.h",
+    "include/pybind20/detail/class.h",
+    "include/pybind20/detail/common.h",
+    "include/pybind20/detail/cpp_conduit.h",
+    "include/pybind20/detail/descr.h",
+    "include/pybind20/detail/dynamic_raw_ptr_cast_if_possible.h",
+    "include/pybind20/detail/function_record_pyobject.h",
+    "include/pybind20/detail/function_ref.h",
+    "include/pybind20/detail/holder_caster_foreign_helpers.h",
+    "include/pybind20/detail/init.h",
+    "include/pybind20/detail/internals.h",
+    "include/pybind20/detail/native_enum_data.h",
+    "include/pybind20/detail/pybind11_namespace_macros.h",
+    "include/pybind20/detail/struct_smart_holder.h",
+    "include/pybind20/detail/type_caster_base.h",
+    "include/pybind20/detail/typeid.h",
+    "include/pybind20/detail/using_smart_holder.h",
+    "include/pybind20/detail/value_and_holder.h",
+    "include/pybind20/detail/exception_translation.h",
 }
 
 eigen_headers = {
-    "include/pybind11/eigen/common.h",
-    "include/pybind11/eigen/matrix.h",
-    "include/pybind11/eigen/tensor.h",
+    "include/pybind20/eigen/common.h",
+    "include/pybind20/eigen/matrix.h",
+    "include/pybind20/eigen/tensor.h",
 }
 
 stl_headers = {
-    "include/pybind11/stl/filesystem.h",
+    "include/pybind20/stl/filesystem.h",
 }
 
 cmake_files = {
-    "share/cmake/pybind11/FindPythonLibsNew.cmake",
-    "share/cmake/pybind11/pybind11Common.cmake",
-    "share/cmake/pybind11/pybind11Config.cmake",
-    "share/cmake/pybind11/pybind11ConfigVersion.cmake",
-    "share/cmake/pybind11/pybind11GuessPythonExtSuffix.cmake",
-    "share/cmake/pybind11/pybind11NewTools.cmake",
-    "share/cmake/pybind11/pybind11Targets.cmake",
-    "share/cmake/pybind11/pybind11Tools.cmake",
+    "share/cmake/pybind20/FindPythonLibsNew.cmake",
+    "share/cmake/pybind20/pybind11Common.cmake",
+    "share/cmake/pybind20/pybind11Config.cmake",
+    "share/cmake/pybind20/pybind11ConfigVersion.cmake",
+    "share/cmake/pybind20/pybind11GuessPythonExtSuffix.cmake",
+    "share/cmake/pybind20/pybind11NewTools.cmake",
+    "share/cmake/pybind20/pybind11Targets.cmake",
+    "share/cmake/pybind20/pybind11Tools.cmake",
 }
 
 pkgconfig_files = {
-    "share/pkgconfig/pybind11.pc",
+    "share/pkgconfig/pybind20.pc",
 }
 
 py_files = {
@@ -207,12 +207,12 @@ def test_build_sdist(monkeypatch, tmpdir):
     files = headers | sdist_files
     assert files <= simpler
 
-    assert b'name = "pybind11"' in pyproject_toml
+    assert b'name = "pybind20"' in pyproject_toml
     assert f"Version: {version}" in pkg_info
     assert "License-Expression: BSD-3-Clause" in pkg_info
     assert "License-File: LICENSE" in pkg_info
     assert "Provides-Extra: global" in pkg_info
-    assert f'Requires-Dist: pybind11-global=={version}; extra == "global"' in pkg_info
+    assert f'Requires-Dist: pybind20-global=={version}; extra == "global"' in pkg_info
 
 
 def test_build_global_dist(monkeypatch, tmpdir):
@@ -244,12 +244,12 @@ def test_build_global_dist(monkeypatch, tmpdir):
     files = headers | sdist_files
     assert files <= simpler
 
-    assert b'name = "pybind11-global"' in pyproject_toml
+    assert b'name = "pybind20-global"' in pyproject_toml
     assert f"Version: {version}" in pkg_info
     assert "License-Expression: BSD-3-Clause" in pkg_info
     assert "License-File: LICENSE" in pkg_info
     assert "Provides-Extra: global" not in pkg_info
-    assert 'Requires-Dist: pybind11-global; extra == "global"' not in pkg_info
+    assert 'Requires-Dist: pybind20-global; extra == "global"' not in pkg_info
 
 
 def tests_build_wheel(monkeypatch, tmpdir):
@@ -263,7 +263,7 @@ def tests_build_wheel(monkeypatch, tmpdir):
     (wheel,) = tmpdir.visit("*.whl")
     version, simple_version = FILENAME_VERSION.search(wheel.basename).groups()
 
-    files = {f"pybind11/{n}" for n in all_files}
+    files = {f"pybind20/{n}" for n in all_files}
     files |= {
         "dist-info/licenses/LICENSE",
         "dist-info/METADATA",
@@ -274,9 +274,9 @@ def tests_build_wheel(monkeypatch, tmpdir):
 
     with zipfile.ZipFile(str(wheel)) as z:
         names = z.namelist()
-        share = zipfile.Path(z, "pybind11/share")
-        pkgconfig = (share / "pkgconfig/pybind11.pc").read_text(encoding="utf-8")
-        cmakeconfig = (share / "cmake/pybind11/pybind11Config.cmake").read_text(
+        share = zipfile.Path(z, "pybind20/share")
+        pkgconfig = (share / "pkgconfig/pybind20.pc").read_text(encoding="utf-8")
+        cmakeconfig = (share / "cmake/pybind20/pybind11Config.cmake").read_text(
             encoding="utf-8"
         )
         (pkg_info_path,) = (n for n in names if n.endswith("METADATA"))
@@ -296,7 +296,7 @@ def tests_build_wheel(monkeypatch, tmpdir):
     assert "License-Expression: BSD-3-Clause" in pkg_info
     assert "License-File: LICENSE" in pkg_info
     assert "Provides-Extra: global" in pkg_info
-    assert f'Requires-Dist: pybind11-global=={version}; extra == "global"' in pkg_info
+    assert f'Requires-Dist: pybind20-global=={version}; extra == "global"' in pkg_info
 
 
 def tests_build_global_wheel(monkeypatch, tmpdir):
@@ -333,8 +333,8 @@ def tests_build_global_wheel(monkeypatch, tmpdir):
         beginning = names[0].split("/", 1)[0].rsplit(".", 1)[0]
 
         share = zipfile.Path(z, f"{beginning}.data/data/share")
-        pkgconfig = (share / "pkgconfig/pybind11.pc").read_text(encoding="utf-8")
-        cmakeconfig = (share / "cmake/pybind11/pybind11Config.cmake").read_text(
+        pkgconfig = (share / "pkgconfig/pybind20.pc").read_text(encoding="utf-8")
+        cmakeconfig = (share / "cmake/pybind20/pybind11Config.cmake").read_text(
             encoding="utf-8"
         )
 
@@ -345,7 +345,7 @@ def tests_build_global_wheel(monkeypatch, tmpdir):
     assert "License-Expression: BSD-3-Clause" in pkg_info
     assert "License-File: LICENSE" in pkg_info
     assert "Provides-Extra: global" not in pkg_info
-    assert 'Requires-Dist: pybind11-global; extra == "global"' not in pkg_info
+    assert 'Requires-Dist: pybind20-global; extra == "global"' not in pkg_info
 
     trimmed = {n[len(beginning) + 1 :] for n in names}
 
@@ -358,7 +358,7 @@ def tests_build_global_wheel(monkeypatch, tmpdir):
 
 
 def test_version_matches():
-    header = MAIN_DIR / "include/pybind11/detail/common.h"
+    header = MAIN_DIR / "include/pybind20/detail/common.h"
     text = header.read_text()
 
     # Extract the relevant macro values
@@ -394,7 +394,7 @@ def run_command_line(*args: str) -> str:
     env = os.environ.copy()
     env["PYTHONPATH"] = str(MAIN_DIR)
     result = subprocess.run(
-        [sys.executable, "-m", "pybind11", *args],
+        [sys.executable, "-m", "pybind20", *args],
         capture_output=True,
         text=True,
         check=True,
@@ -419,7 +419,7 @@ def test_cli_ldflags_embed():
 @pytest.mark.skipif(os.name != "posix", reason="quote style is platform-specific")
 def test_cflags_quotes_paths_with_spaces(monkeypatch):
     monkeypatch.syspath_prepend(str(MAIN_DIR))
-    commands = importlib.import_module("pybind11.commands")
+    commands = importlib.import_module("pybind20.commands")
     monkeypatch.setattr(sysconfig, "get_path", lambda name: f"/spa ced/{name}")
     assert "'-I/spa ced/include'" in commands.get_cflags()
 
@@ -427,7 +427,7 @@ def test_cflags_quotes_paths_with_spaces(monkeypatch):
 @pytest.mark.skipif(os.name != "posix", reason="Unix link flags only")
 def test_ldflags_other_unix(monkeypatch):
     monkeypatch.syspath_prepend(str(MAIN_DIR))
-    commands = importlib.import_module("pybind11.commands")
+    commands = importlib.import_module("pybind20.commands")
     monkeypatch.setattr(sys, "platform", "freebsd14")
     monkeypatch.setattr(commands, "_config", lambda name: "")  # noqa: ARG005
     out = commands.get_ldflags()

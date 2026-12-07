@@ -104,8 +104,8 @@ if(NOT CMAKE_VERSION VERSION_LESS "3.27")
         "modules are removed.  Run \"cmake --help-policy CMP0148\" for policy "
         "details.  Use the cmake_policy command to set the policy and suppress "
         "this warning, or preferably upgrade to using FindPython, either by "
-        "calling it explicitly before pybind11, or by setting "
-        "PYBIND11_FINDPYTHON ON before pybind11.")
+        "calling it explicitly before pybind20, or by setting "
+        "PYBIND11_FINDPYTHON ON before pybind20.")
   endif()
   cmake_policy(SET CMP0148 OLD)
   unset(_pybind11_cmp0148)

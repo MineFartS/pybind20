@@ -7,17 +7,17 @@ set(PYBIND11_INSTALL
     CACHE BOOL "")
 set(PYBIND11_EXPORT_NAME test_export)
 
-# Allow PYTHON_EXECUTABLE if in FINDPYTHON mode and building pybind11's tests
+# Allow PYTHON_EXECUTABLE if in FINDPYTHON mode and building pybind20's tests
 # (makes transition easier while we support both modes).
 if(DEFINED PYTHON_EXECUTABLE AND NOT DEFINED Python_EXECUTABLE)
   set(Python_EXECUTABLE "${PYTHON_EXECUTABLE}")
 endif()
 
-add_subdirectory("${pybind11_SOURCE_DIR}" pybind11)
+add_subdirectory("${pybind11_SOURCE_DIR}" pybind20)
 
 # Test basic target functionality
 add_executable(test_subdirectory_embed ../embed.cpp)
-target_link_libraries(test_subdirectory_embed PRIVATE pybind11::embed)
+target_link_libraries(test_subdirectory_embed PRIVATE pybind20::embed)
 set_target_properties(test_subdirectory_embed PROPERTIES OUTPUT_NAME test_cmake_build)
 
 add_custom_target(
@@ -27,7 +27,7 @@ add_custom_target(
 
 # Test custom export group -- PYBIND11_EXPORT_NAME
 add_library(test_with_catch_lib ../embed.cpp)
-target_link_libraries(test_with_catch_lib PRIVATE pybind11::embed)
+target_link_libraries(test_with_catch_lib PRIVATE pybind20::embed)
 
 install(
   TARGETS test_with_catch_lib

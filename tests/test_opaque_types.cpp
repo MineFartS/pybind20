@@ -7,13 +7,13 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/stl.h>
+#include <pybind20/stl.h>
 
 #include "pybind11_tests.h"
 
 #include <vector>
 
-// IMPORTANT: Disable internal pybind11 translation mechanisms for STL data structures
+// IMPORTANT: Disable internal pybind20 translation mechanisms for STL data structures
 //
 // This also deliberately doesn't use the below StringList type alias to test
 // that MAKE_OPAQUE can handle a type containing a `,`.  (The `std::allocator`

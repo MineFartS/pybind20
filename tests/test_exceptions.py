@@ -23,7 +23,7 @@ def test_error_already_set(msg):
         m.throw_already_set(False)
     assert (
         msg(excinfo.value)
-        == "Internal error: pybind11::error_already_set called while Python error indicator not set."
+        == "Internal error: pybind20::error_already_set called while Python error indicator not set."
     )
 
     with pytest.raises(ValueError) as excinfo:
@@ -56,11 +56,11 @@ def test_cross_module_exceptions(msg):
 
     with pytest.raises(ValueError) as excinfo:
         cm.throw_pybind_value_error()
-    assert str(excinfo.value) == "pybind11 value error"
+    assert str(excinfo.value) == "pybind20 value error"
 
     with pytest.raises(TypeError) as excinfo:
         cm.throw_pybind_type_error()
-    assert str(excinfo.value) == "pybind11 type error"
+    assert str(excinfo.value) == "pybind20 type error"
 
     with pytest.raises(StopIteration) as excinfo:
         cm.throw_stop_iteration()
@@ -256,7 +256,7 @@ def test_nested_throws(capture):
     assert str(excinfo.value) == "this is a helper-defined translated exception"
 
 
-# TODO: Investigate this crash, see pybind/pybind11#5062 for background
+# TODO: Investigate this crash, see pybind/pybind20#5062 for background
 @pytest.mark.skipif(
     sys.platform.startswith("win32") and "Clang" in pybind11_tests.compiler_info,
     reason="Started segfaulting February 2024",
@@ -268,7 +268,7 @@ def test_throw_nested_exception():
     assert str(excinfo.value.__cause__) == "Inner Exception"
 
 
-# This can often happen if you wrap a pybind11 class in a Python wrapper
+# This can often happen if you wrap a pybind20 class in a Python wrapper
 def test_invalid_repr():
     class MyRepr:
         def __repr__(self):
@@ -345,7 +345,7 @@ def _test_flaky_exception_failure_point_init_before_py_3_12():
     # PyErr_NormalizeException replaces the original FlakyException with ValueError:
     assert lines[:3] == [
         (
-            "pybind11::error_already_set: MISMATCH of original and normalized active exception types:"
+            "pybind20::error_already_set: MISMATCH of original and normalized active exception types:"
             " ORIGINAL FlakyException REPLACED BY ValueError: triggered_failure_point_init"
         ),
         "",
@@ -418,13 +418,13 @@ def test_error_already_set_double_restore():
     with pytest.raises(RuntimeError) as excinfo:
         m.test_error_already_set_double_restore(False)
     assert str(excinfo.value) == (
-        "Internal error: pybind11::detail::error_fetch_and_normalize::restore()"
+        "Internal error: pybind20::detail::error_fetch_and_normalize::restore()"
         " called a second time. ORIGINAL ERROR: ValueError: Random error."
     )
 
 
 def test_pypy_oserror_normalization():
-    # https://github.com/pybind/pybind11/issues/4075
+    # https://github.com/pybind/pybind20/issues/4075
     what = m.test_pypy_oserror_normalization()
     assert "this_filename_must_not_exist" in what
 

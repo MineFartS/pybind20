@@ -55,7 +55,7 @@ def test_indirect_cycle(gc_tester):
 def test_py_cast_useable_on_shutdown():
     """Test that py::cast works during interpreter shutdown.
 
-    See PR #5972 and https://github.com/pybind/pybind11/pull/5958#discussion_r2717645230.
+    See PR #5972 and https://github.com/pybind/pybind20/pull/5958#discussion_r2717645230.
     """
     env.check_script_success_in_subprocess(
         f"""
@@ -73,7 +73,7 @@ def test_py_cast_useable_on_shutdown():
         obj.append(obj)
 
         # Add weakref callbacks that verify the capsule is still alive when the
-        # pybind11 object is garbage collected during shutdown.
+        # pybind20 object is garbage collected during shutdown.
         m.add_gc_checkers_with_weakrefs(obj)
         """
     )

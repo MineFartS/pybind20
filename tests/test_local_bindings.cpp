@@ -8,8 +8,8 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/stl.h>
-#include <pybind11/stl_bind.h>
+#include <pybind20/stl.h>
+#include <pybind20/stl_bind.h>
 
 #include "local_bindings.h"
 #include "pybind11_tests.h"
@@ -56,7 +56,7 @@ TEST_SUBMODULE(local_bindings, m) {
     m.def("local_value", [](LocalType &l) { return l.i; });
 
     // test_nonlocal_failure
-    // The main pybind11 test module is loaded first, so this registration will succeed (the second
+    // The main pybind20 test module is loaded first, so this registration will succeed (the second
     // one, in pybind11_cross_module_tests.cpp, is designed to fail):
     bind_local<NonLocalType, 0>(m, "NonLocalType")
         .def(py::init<int>())

@@ -8,7 +8,7 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/numpy.h>
+#include <pybind20/numpy.h>
 
 #include "pybind11_tests.h"
 

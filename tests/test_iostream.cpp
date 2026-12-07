@@ -7,7 +7,7 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/iostream.h>
+#include <pybind20/iostream.h>
 
 #include "pybind11_tests.h"
 
@@ -43,8 +43,8 @@ struct TestThread {
                     // Without this lock, the clang ThreadSanitizer (tsan) reliably reports a
                     // data race, and this test is predictably flakey on Windows.
                     // For more background see the discussion under
-                    // https://github.com/pybind/pybind11/pull/2982 and
-                    // https://github.com/pybind/pybind11/pull/2995.
+                    // https://github.com/pybind/pybind20/pull/2982 and
+                    // https://github.com/pybind/pybind20/pull/2995.
                     const std::lock_guard<std::mutex> lock(cout_mutex);
                     std::cout << "x" << std::flush;
                 }

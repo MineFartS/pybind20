@@ -146,7 +146,7 @@ TEST_SUBMODULE(multiple_inheritance, m) {
     //        .def(py::init<int, int>());
 
     // test_multiple_inheritance_virtbase
-    // Test the case where not all base classes are specified, and where pybind11 requires the
+    // Test the case where not all base classes are specified, and where pybind20 requires the
     // py::multiple_inheritance flag to perform proper casting between types.
     py::class_<Base1a, std::shared_ptr<Base1a>>(m, "Base1a")
         .def(py::init<int>())

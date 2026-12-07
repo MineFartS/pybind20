@@ -7,7 +7,7 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/complex.h>
+#include <pybind20/complex.h>
 
 #include "pybind11_tests.h"
 
@@ -15,7 +15,7 @@ struct ConstRefCasted {
     int tag;
 };
 
-PYBIND11_NAMESPACE_BEGIN(pybind11)
+PYBIND11_NAMESPACE_BEGIN(pybind20)
 PYBIND11_NAMESPACE_BEGIN(detail)
 template <>
 class type_caster<ConstRefCasted> {
@@ -70,7 +70,7 @@ private:
     ConstRefCasted value = {0};
 };
 PYBIND11_NAMESPACE_END(detail)
-PYBIND11_NAMESPACE_END(pybind11)
+PYBIND11_NAMESPACE_END(pybind20)
 
 TEST_SUBMODULE(builtin_casters, m) {
     PYBIND11_WARNING_PUSH

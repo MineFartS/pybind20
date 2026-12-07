@@ -50,7 +50,7 @@ def test_init_factory_basic():
         with pytest.raises(TypeError) as excinfo:
             m.TestFactory3(null_ptr_kind)
         assert (
-            str(excinfo.value) == "pybind11::init(): factory function returned nullptr"
+            str(excinfo.value) == "pybind20::init(): factory function returned nullptr"
         )
 
     assert [i.alive() for i in cstats] == [3, 3, 3]
@@ -287,7 +287,7 @@ def test_init_factory_dual():
         PythFactory7(tag.shared_ptr, tag.invalid_base, 14)
     assert (
         str(excinfo.value)
-        == "pybind11::init(): construction failed: returned holder-wrapped instance is not an "
+        == "pybind20::init(): construction failed: returned holder-wrapped instance is not an "
         "alias instance"
     )
 

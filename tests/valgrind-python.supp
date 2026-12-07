@@ -1,4 +1,4 @@
-# Valgrind suppression file for CPython errors and leaks in pybind11 tests
+# Valgrind suppression file for CPython errors and leaks in pybind20 tests
 
 # Taken verbatim from https://github.com/python/cpython/blob/3.9/Misc/valgrind-python.supp#L266-L272
 {

@@ -1,12 +1,12 @@
-#include <pybind11/pybind11.h>
-#include <pybind11/stl.h>
+#include <pybind20/pybind20.h>
+#include <pybind20/stl.h>
 
 #include <vector>
 
-namespace py = pybind11;
+namespace py = pybind20;
 
 #ifdef PYBIND11_HAS_NATIVE_ENUM
-#    include <pybind11/native_enum.h>
+#    include <pybind20/native_enum.h>
 #endif
 
 namespace pybind11_tests {

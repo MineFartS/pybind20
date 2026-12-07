@@ -215,7 +215,7 @@ def test_internal_locals_differ():
 
 
 def test_stl_caster_vs_stl_bind(msg):
-    """One module uses a generic vector caster from `<pybind11/stl.h>` while the other
+    """One module uses a generic vector caster from `<pybind20/stl.h>` while the other
     exports `std::vector<int>` via `py:bind_vector` and `py::module_local`"""
     import pybind11_cross_module_tests as cm
 

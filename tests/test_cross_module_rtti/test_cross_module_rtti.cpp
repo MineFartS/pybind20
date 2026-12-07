@@ -1,6 +1,6 @@
 
-#include <pybind11/embed.h>
-#include <pybind11/pybind11.h>
+#include <pybind20/embed.h>
+#include <pybind20/pybind20.h>
 
 #include <catch.hpp>
 #include <lib.h>
@@ -23,7 +23,7 @@ def get_bar(a, b):
 
 TEST_CASE("Simple case where without is_alias") {
     // "Simple" case this will not have `python_instance_is_alias` set in type_cast_base.h:771
-    auto bindings = pybind11::module_::import("test_cross_module_rtti_bindings");
+    auto bindings = pybind20::module_::import("test_cross_module_rtti_bindings");
     auto holder = bindings.attr("get_foo")(1, 2);
     auto foo = holder.cast<std::shared_ptr<lib::Base>>();
     REQUIRE(foo->get() == 4); // 2 * 1 + 2 = 4
@@ -31,8 +31,8 @@ TEST_CASE("Simple case where without is_alias") {
 
 TEST_CASE("Complex case where with it_alias") {
     // "Complex" case this will have `python_instance_is_alias` set in type_cast_base.h:771
-    pybind11::exec(script);
-    auto main = pybind11::module::import("__main__");
+    pybind20::exec(script);
+    auto main = pybind20::module::import("__main__");
 
     // The critical part of "Bar" is that it will have the `is_alias` `instance` flag set.
     // I'm not quite sure what is required to get that flag, this code is derived from a

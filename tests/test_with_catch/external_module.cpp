@@ -1,8 +1,8 @@
-#include <pybind11/pybind11.h>
+#include <pybind20/pybind20.h>
 
-namespace py = pybind11;
+namespace py = pybind20;
 
-/* Simple test module/test class to check that the referenced internals data of external pybind11
+/* Simple test module/test class to check that the referenced internals data of external pybind20
  * modules aren't preserved over a finalize/initialize.
  */
 

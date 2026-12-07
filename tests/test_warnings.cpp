@@ -7,7 +7,7 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/warnings.h>
+#include <pybind20/warnings.h>
 
 #include "pybind11_tests.h"
 

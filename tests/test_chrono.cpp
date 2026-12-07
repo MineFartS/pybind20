@@ -8,7 +8,7 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/chrono.h>
+#include <pybind20/chrono.h>
 
 #include "pybind11_tests.h"
 

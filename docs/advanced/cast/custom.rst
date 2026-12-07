@@ -5,9 +5,9 @@ Custom type casters
 
 Some applications may prefer custom type casters that convert between existing
 Python types and C++ types, similar to the ``list`` ↔ ``std::vector``
-and ``dict`` ↔ ``std::map`` conversions which are built into pybind11.
+and ``dict`` ↔ ``std::map`` conversions which are built into pybind20.
 Implementing custom type casters is fairly advanced usage.
-While it is recommended to use the pybind11 API as much as possible, more complex examples may
+While it is recommended to use the pybind20 API as much as possible, more complex examples may
 require familiarity with the intricacies of the Python C API.
 You can refer to the `Python/C API Reference Manual <https://docs.python.org/3/c-api/index.html>`_
 for more information.
@@ -52,13 +52,13 @@ The following Python snippet demonstrates the intended usage of ``negate`` from 
     assert point2 == (-1.0, 1.0)
 
 To register the necessary conversion routines, it is necessary to add an
-instantiation of the ``pybind11::detail::type_caster<T>`` template.
+instantiation of the ``pybind20::detail::type_caster<T>`` template.
 Although this is an implementation detail, adding an instantiation of this
 type is explicitly allowed.
 
 .. code-block:: cpp
 
-    namespace pybind11 {
+    namespace pybind20 {
     namespace detail {
 
     template <>
@@ -105,7 +105,7 @@ type is explicitly allowed.
     };
 
     } // namespace detail
-    } // namespace pybind11
+    } // namespace pybind20
 
     // Bind the negate function
     PYBIND11_MODULE(docs_advanced_cast_custom, m, py::mod_gil_not_used()) { m.def("negate", user_space::negate); }
@@ -125,7 +125,7 @@ type is explicitly allowed.
     If a custom ``load()`` produces a non-owning view of storage owned by a
     Python object, and keeping that object alive is sufficient to keep the
     storage valid, register the owner (often ``src``) with
-    ``pybind11::detail::loader_life_support::try_add_patient(owner)``. During a
+    ``pybind20::detail::loader_life_support::try_add_patient(owner)``. During a
     bound-function call, this keeps the owner alive until the call returns. With
     no active call frame, it returns ``false`` and the caller remains
     responsible for the lifetime.

@@ -25,7 +25,7 @@ def test_simple_setup_py(monkeypatch, tmpdir, parallel, std):
             sys.path.append({MAIN_DIR!r})
 
             from setuptools import setup, Extension
-            from pybind11.setup_helpers import build_ext, Pybind11Extension
+            from pybind20.setup_helpers import build_ext, Pybind11Extension
 
             std = {std}
 
@@ -44,7 +44,7 @@ def test_simple_setup_py(monkeypatch, tmpdir, parallel, std):
 
             parallel = {parallel}
             if parallel:
-                from pybind11.setup_helpers import ParallelCompile
+                from pybind20.setup_helpers import ParallelCompile
                 ParallelCompile().install()
 
             setup(
@@ -60,12 +60,12 @@ def test_simple_setup_py(monkeypatch, tmpdir, parallel, std):
     (tmpdir / "main.cpp").write_text(
         dedent(
             """\
-            #include <pybind11/pybind11.h>
+            #include <pybind20/pybind20.h>
 
             int f(int x) {
                 return x * 3;
             }
-            PYBIND11_MODULE(simple_setup, m, pybind11::mod_gil_used()) {
+            PYBIND11_MODULE(simple_setup, m, pybind20::mod_gil_used()) {
                 m.def("f", &f);
             }
             """
@@ -113,7 +113,7 @@ def test_simple_setup_py(monkeypatch, tmpdir, parallel, std):
 def test_intree_extensions(monkeypatch, tmpdir):
     monkeypatch.syspath_prepend(MAIN_DIR)
 
-    from pybind11.setup_helpers import intree_extensions
+    from pybind20.setup_helpers import intree_extensions
 
     monkeypatch.chdir(tmpdir)
     root = tmpdir
@@ -133,7 +133,7 @@ def test_intree_extensions(monkeypatch, tmpdir):
 def test_intree_extensions_package_dir(monkeypatch, tmpdir):
     monkeypatch.syspath_prepend(MAIN_DIR)
 
-    from pybind11.setup_helpers import intree_extensions
+    from pybind20.setup_helpers import intree_extensions
 
     monkeypatch.chdir(tmpdir)
     root = tmpdir / "src"

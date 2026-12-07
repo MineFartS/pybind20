@@ -1,4 +1,4 @@
-# pybind11 documentation build configuration file, created by
+# pybind20 documentation build configuration file, created by
 # sphinx-quickstart on Sun Oct 11 19:23:48 2015.
 #
 # This file is execfile()d with the current directory set to its
@@ -41,8 +41,8 @@ extensions = [
     "sphinxcontrib.moderncmakedomain",
 ]
 
-breathe_projects = {"pybind11": ".build/doxygenxml/"}
-breathe_default_project = "pybind11"
+breathe_projects = {"pybind20": ".build/doxygenxml/"}
+breathe_default_project = "pybind20"
 breathe_domain_by_extension = {"h": "cpp"}
 
 # Add any paths that contain templates here, relative to this directory.
@@ -58,7 +58,7 @@ source_suffix = [".rst", ".md"]
 master_doc = "index"
 
 # General information about the project.
-project = "pybind11"
+project = "pybind20"
 copyright = "2017, Wenzel Jakob"
 author = "Wenzel Jakob"
 
@@ -67,7 +67,7 @@ author = "Wenzel Jakob"
 # built documents.
 
 # Read the listed version
-version_file = DIR.parent / "pybind11/_version.py"
+version_file = DIR.parent / "pybind20/_version.py"
 spec = importlib.util.spec_from_file_location("pybind11_version", version_file)
 assert spec is not None
 assert spec.loader is not None
@@ -258,12 +258,12 @@ latex_elements = {
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
-    (master_doc, "pybind11.tex", "pybind11 Documentation", "Wenzel Jakob", "manual"),
+    (master_doc, "pybind20.tex", "pybind20 Documentation", "Wenzel Jakob", "manual"),
 ]
 
 # The name of an image file (relative to this directory) to place at the top of
 # the title page.
-# latex_logo = 'pybind11-logo.png'
+# latex_logo = 'pybind20-logo.png'
 
 # For "manual" documents, if this is true, then toplevel headings are parts,
 # not chapters.
@@ -286,7 +286,7 @@ latex_documents = [
 
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
-man_pages = [(master_doc, "pybind11", "pybind11 Documentation", [author], 1)]
+man_pages = [(master_doc, "pybind20", "pybind20 Documentation", [author], 1)]
 
 # If true, show URL addresses after external links.
 # man_show_urls = False
@@ -300,10 +300,10 @@ man_pages = [(master_doc, "pybind11", "pybind11 Documentation", [author], 1)]
 texinfo_documents = [
     (
         master_doc,
-        "pybind11",
-        "pybind11 Documentation",
+        "pybind20",
+        "pybind20 Documentation",
         author,
-        "pybind11",
+        "pybind20",
         "One line description of project.",
         "Miscellaneous",
     ),

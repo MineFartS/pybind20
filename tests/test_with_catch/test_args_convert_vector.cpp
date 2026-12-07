@@ -1,7 +1,7 @@
-#include "pybind11/pybind11.h"
+#include "pybind20/pybind20.h"
 #include "catch.hpp"
 
-namespace py = pybind11;
+namespace py = pybind20;
 
 using args_convert_vector = py::detail::args_convert_vector<py::detail::arg_vector_small_size>;
 

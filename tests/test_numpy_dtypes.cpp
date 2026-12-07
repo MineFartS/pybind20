@@ -7,7 +7,7 @@
   BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/numpy.h>
+#include <pybind20/numpy.h>
 
 #include "pybind11_tests.h"
 
@@ -20,7 +20,7 @@
 #    define PYBIND11_PACKED(cls) __pragma(pack(push, 1)) cls __pragma(pack(pop))
 #endif
 
-namespace py = pybind11;
+namespace py = pybind20;
 
 struct SimpleStruct {
     bool bool_;

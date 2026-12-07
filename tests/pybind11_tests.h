@@ -1,12 +1,12 @@
 #pragma once
 
-#include <pybind11/eval.h>
-#include <pybind11/pybind11.h>
+#include <pybind20/eval.h>
+#include <pybind20/pybind20.h>
 
 #include <memory>
 
-namespace py = pybind11;
-using namespace pybind11::literals;
+namespace py = pybind20;
+using namespace pybind20::literals;
 
 class test_initializer {
     using Initializer = void (*)(py::module_ &);
@@ -57,7 +57,7 @@ union IntFloat {
 class UnusualOpRef {
 public:
     using NonTrivialType = std::shared_ptr<int>; // Almost any non-trivial type will do.
-    // Overriding operator& should not break pybind11.
+    // Overriding operator& should not break pybind20.
     NonTrivialType operator&() { return non_trivial_member; }
     NonTrivialType operator&() const { return non_trivial_member; }
 
@@ -68,7 +68,7 @@ private:
 /// Custom cast-only type that casts to a string "rvalue" or "lvalue" depending on the cast
 /// context. Used to test recursive casters (e.g. std::tuple, stl containers).
 struct RValueCaster {};
-PYBIND11_NAMESPACE_BEGIN(pybind11)
+PYBIND11_NAMESPACE_BEGIN(pybind20)
 PYBIND11_NAMESPACE_BEGIN(detail)
 template <>
 class type_caster<RValueCaster> {
@@ -82,12 +82,12 @@ public:
     }
 };
 PYBIND11_NAMESPACE_END(detail)
-PYBIND11_NAMESPACE_END(pybind11)
+PYBIND11_NAMESPACE_END(pybind20)
 
 template <typename F>
 void ignoreOldStyleInitWarnings(F &&body) {
     py::exec(R"(
-    message = "pybind11-bound class '.+' is using an old-style placement-new '(?:__init__|__setstate__)' which has been deprecated"
+    message = "pybind20-bound class '.+' is using an old-style placement-new '(?:__init__|__setstate__)' which has been deprecated"
 
     import warnings
     with warnings.catch_warnings():
@@ -105,13 +105,13 @@ public:
     TestContext(TestContext &&) = delete;
     static TestContext *createNewContextForInit() { return new TestContext("new-context"); }
 
-    pybind11::object contextEnter() {
+    pybind20::object contextEnter() {
         py::object contextObj = py::cast(*this);
         return contextObj;
     }
-    void contextExit(const pybind11::object & /*excType*/,
-                     const pybind11::object & /*excVal*/,
-                     const pybind11::object & /*excTb*/) {}
+    void contextExit(const pybind20::object & /*excType*/,
+                     const pybind20::object & /*excVal*/,
+                     const pybind20::object & /*excTb*/) {}
 
 private:
     explicit TestContext(const std::string &context) : context(context) {}

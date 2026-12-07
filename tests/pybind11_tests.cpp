@@ -19,9 +19,9 @@ For testing purposes, we define a static global variable here in a function that
 test .cpp calls with its initialization lambda.  It's convenient here because we can just not
 compile some test files to disable/ignore some of the test code.
 
-It is NOT recommended as a way to use pybind11 in practice, however: the initialization order will
+It is NOT recommended as a way to use pybind20 in practice, however: the initialization order will
 be essentially random, which is okay for our test scripts (there are no dependencies between the
-individual pybind11 test .cpp files), but most likely not what you want when using pybind11
+individual pybind20 test .cpp files), but most likely not what you want when using pybind20
 productively.
 
 Instead, see the "How can I reduce the build time?" question in the "Frequently asked questions"
@@ -76,7 +76,7 @@ const char *cpp_std() {
 }
 
 PYBIND11_MODULE(pybind11_tests, m, py::mod_gil_not_used()) {
-    m.doc() = "pybind11 test module";
+    m.doc() = "pybind20 test module";
 
     // Intentionally kept minimal to not create a maintenance chore
     // ("just enough" to be conclusive).

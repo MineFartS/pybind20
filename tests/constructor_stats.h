@@ -53,7 +53,7 @@ For everything except copy and move constructors and destructors, any extra valu
 print_...() function is stored in a class-specific values list which you can retrieve and inspect
 from the ConstructorStats instance `.values()` method.
 
-In some cases, when you need to track instances of a C++ class not registered with pybind11, you
+In some cases, when you need to track instances of a C++ class not registered with pybind20, you
 need to add a function returning the ConstructorStats for the C++ class; this can be done with:
 
     m.def("get_special_cstats", &ConstructorStats::get<SpecialClass>,

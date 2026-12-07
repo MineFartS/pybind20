@@ -1,6 +1,6 @@
-#include <pybind11/functional.h>
-#include <pybind11/stl.h>
-#include <pybind11/type_caster_pyobject_ptr.h>
+#include <pybind20/functional.h>
+#include <pybind20/stl.h>
+#include <pybind20/type_caster_pyobject_ptr.h>
 
 #include "pybind11_tests.h"
 

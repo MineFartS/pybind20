@@ -2,9 +2,9 @@ cmake_minimum_required(VERSION 3.15...4.2)
 
 project(test_installed_function CXX)
 
-find_package(pybind11 CONFIG REQUIRED)
+find_package(pybind20 CONFIG REQUIRED)
 message(
-  STATUS "Found pybind11 v${pybind11_VERSION} ${pybind11_VERSION_TYPE}: ${pybind11_INCLUDE_DIRS}")
+  STATUS "Found pybind20 v${pybind11_VERSION} ${pybind11_VERSION_TYPE}: ${pybind11_INCLUDE_DIRS}")
 
 pybind11_add_module(test_installed_function SHARED NO_EXTRAS ../main.cpp)
 set_target_properties(test_installed_function PROPERTIES OUTPUT_NAME test_cmake_build)

@@ -95,13 +95,13 @@ def test_type():
     with pytest.raises(RuntimeError) as execinfo:
         m.check_type(0)
 
-    assert "pybind11::detail::get_type_info: unable to find type info" in str(
+    assert "pybind20::detail::get_type_info: unable to find type info" in str(
         execinfo.value
     )
     assert "Invalid" in str(execinfo.value)
 
     # Currently not supported
-    # See https://github.com/pybind/pybind11/issues/2486
+    # See https://github.com/pybind/pybind20/issues/2486
     # assert m.check_type(2) == int
 
 
@@ -484,13 +484,13 @@ def test_non_final_final():
     assert str(exc_info.value).endswith("is not an acceptable base type")
 
 
-# https://github.com/pybind/pybind11/issues/1878
+# https://github.com/pybind/pybind20/issues/1878
 def test_exception_rvalue_abort():
     with pytest.raises(RuntimeError):
         m.PyPrintDestructor().throw_something()
 
 
-# https://github.com/pybind/pybind11/issues/1568
+# https://github.com/pybind/pybind20/issues/1568
 def test_multiple_instances_with_same_pointer():
     n = 100
     instances = [m.SamePointer() for _ in range(n)]
@@ -505,7 +505,7 @@ def test_multiple_instances_with_same_pointer():
     # and just completes without crashing, we're good.
 
 
-# https://github.com/pybind/pybind11/issues/1624
+# https://github.com/pybind/pybind20/issues/1624
 def test_base_and_derived_nested_scope():
     assert issubclass(m.DerivedWithNested, m.BaseWithNested)
     assert m.BaseWithNested.Nested != m.DerivedWithNested.Nested

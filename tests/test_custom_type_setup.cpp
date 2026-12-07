@@ -1,5 +1,5 @@
 /*
-    tests/test_custom_type_setup.cpp -- Tests `pybind11::custom_type_setup`
+    tests/test_custom_type_setup.cpp -- Tests `pybind20::custom_type_setup`
 
     Copyright (c) Google LLC
 
@@ -7,14 +7,14 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/detail/internals.h>
-#include <pybind11/pybind11.h>
+#include <pybind20/detail/internals.h>
+#include <pybind20/pybind20.h>
 
 #include "pybind11_tests.h"
 
 #include <vector>
 
-namespace py = pybind11;
+namespace py = pybind20;
 
 namespace {
 struct ContainerOwnsPythonObjects {

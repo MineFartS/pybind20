@@ -1,5 +1,5 @@
 /*
-    tests/test_thread.cpp -- call pybind11 bound methods in threads
+    tests/test_thread.cpp -- call pybind20 bound methods in threads
 
     Copyright (c) 2021 Laramie Leavitt (Google LLC) <lar@google.com>
 
@@ -7,8 +7,8 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/cast.h>
-#include <pybind11/pybind11.h>
+#include <pybind20/cast.h>
+#include <pybind20/pybind20.h>
 
 #include "pybind11_tests.h"
 
@@ -19,7 +19,7 @@
 #    include <barrier>
 #endif
 
-namespace py = pybind11;
+namespace py = pybind20;
 
 namespace {
 

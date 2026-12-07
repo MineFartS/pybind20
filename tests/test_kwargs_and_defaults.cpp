@@ -7,7 +7,7 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/stl.h>
+#include <pybind20/stl.h>
 
 #include "constructor_stats.h"
 #include "pybind11_tests.h"
@@ -190,7 +190,7 @@ TEST_SUBMODULE(kwargs_and_defaults, m) {
         return t;
     });
 
-    // pybind11 won't allow these to be bound: args and kwargs, if present, must be at the end.
+    // pybind20 won't allow these to be bound: args and kwargs, if present, must be at the end.
     // Uncomment these to test that the static_assert is indeed working:
     //    m.def("bad_args1", [](py::args, int) {});
     //    m.def("bad_args2", [](py::kwargs, int) {});
@@ -301,7 +301,7 @@ TEST_SUBMODULE(kwargs_and_defaults, m) {
 
     // Initial implementation of kw_only was broken when used on a method/constructor before any
     // other arguments
-    // https://github.com/pybind/pybind11/pull/3402#issuecomment-963341987
+    // https://github.com/pybind/pybind20/pull/3402#issuecomment-963341987
 
     struct first_arg_kw_only {};
     py::class_<first_arg_kw_only>(m, "first_arg_kw_only")

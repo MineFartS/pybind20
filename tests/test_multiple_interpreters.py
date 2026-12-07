@@ -411,7 +411,7 @@ def test_import_in_subinterpreter_before_main():
 )
 @pytest.mark.xfail(
     env.MUSLLINUX,
-    reason="Flaky on musllinux, see also: https://github.com/pybind/pybind11/pull/5972#discussion_r2755283335",
+    reason="Flaky on musllinux, see also: https://github.com/pybind/pybind20/pull/5972#discussion_r2755283335",
     strict=False,
 )
 @pytest.mark.skipif(not CONCURRENT_INTERPRETERS_SUPPORT, reason="Requires 3.14.0b3+")

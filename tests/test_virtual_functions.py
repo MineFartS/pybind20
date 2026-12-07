@@ -276,7 +276,7 @@ def test_recursive_dispatch_issue():
         def __call__(self, first, second, visitor):
             # lambda is a workaround, which adds extra frame to the
             # current CPython thread. Removing lambda reveals the bug
-            # [https://github.com/pybind/pybind11/issues/3357]
+            # [https://github.com/pybind/pybind20/issues/3357]
             (lambda: visitor(Data(first.value + second.value)))()  # noqa: PLC3002
 
     class StoreResultVisitor:

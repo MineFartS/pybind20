@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include <pybind11/detail/pybind11_namespace_macros.h>
+#include <pybind20/detail/pybind11_namespace_macros.h>
 
 #include <catch.hpp>
 

@@ -2,7 +2,7 @@
 # All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# This module tests the interaction of pybind11's shared_ptr and smart_holder
+# This module tests the interaction of pybind20's shared_ptr and smart_holder
 # mechanisms with trampoline object lifetime management and inheritance slicing.
 #
 # The following combinations are covered:

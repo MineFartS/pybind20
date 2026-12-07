@@ -2,9 +2,9 @@
 
 .. warning::
 
-    Please be advised that the reference documentation discussing pybind11
+    Please be advised that the reference documentation discussing pybind20
     internals is currently incomplete. Please refer to the previous sections
-    and the pybind11 header files for the nitty gritty details.
+    and the pybind20 header files for the nitty gritty details.
 
 Reference
 #########

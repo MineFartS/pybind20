@@ -34,7 +34,7 @@ def test_warning_wrong_subclass_fail():
     assert issubclass(excinfo.type, RuntimeError)
     assert (
         str(excinfo.value)
-        == "pybind11::warnings::warn(): cannot raise warning, category must be a subclass of PyExc_Warning!"
+        == "pybind20::warnings::warn(): cannot raise warning, category must be a subclass of PyExc_Warning!"
     )
 
 
@@ -45,7 +45,7 @@ def test_warning_double_register_fail():
     assert issubclass(excinfo.type, RuntimeError)
     assert (
         str(excinfo.value)
-        == 'pybind11::warnings::new_warning_type(): an attribute with name "CustomWarning" exists already.'
+        == 'pybind20::warnings::new_warning_type(): an attribute with name "CustomWarning" exists already.'
     )
 
 

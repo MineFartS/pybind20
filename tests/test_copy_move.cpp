@@ -8,7 +8,7 @@
     BSD-style license that can be found in the LICENSE file.
 */
 
-#include <pybind11/stl.h>
+#include <pybind20/stl.h>
 
 #include "constructor_stats.h"
 #include "pybind11_tests.h"
@@ -123,7 +123,7 @@ public:
 };
 #endif
 
-PYBIND11_NAMESPACE_BEGIN(pybind11)
+PYBIND11_NAMESPACE_BEGIN(pybind20)
 PYBIND11_NAMESPACE_BEGIN(detail)
 template <>
 struct type_caster<MoveOnlyInt> {
@@ -133,7 +133,7 @@ struct type_caster<MoveOnlyInt> {
         return true;
     }
     static handle cast(const MoveOnlyInt &m, return_value_policy r, handle p) {
-        return pybind11::cast(m.value, r, p);
+        return pybind20::cast(m.value, r, p);
     }
 };
 
@@ -145,7 +145,7 @@ struct type_caster<MoveOrCopyInt> {
         return true;
     }
     static handle cast(const MoveOrCopyInt &m, return_value_policy r, handle p) {
-        return pybind11::cast(m.value, r, p);
+        return pybind20::cast(m.value, r, p);
     }
 };
 
@@ -161,7 +161,7 @@ public:
         return true;
     }
     static handle cast(const CopyOnlyInt &m, return_value_policy r, handle p) {
-        return pybind11::cast(m.value, r, p);
+        return pybind20::cast(m.value, r, p);
     }
     static handle cast(const CopyOnlyInt *src, return_value_policy policy, handle parent) {
         if (!src) {
@@ -172,10 +172,10 @@ public:
     explicit operator CopyOnlyInt *() { return &value; }
     explicit operator CopyOnlyInt &() { return value; }
     template <typename T>
-    using cast_op_type = pybind11::detail::cast_op_type<T>;
+    using cast_op_type = pybind20::detail::cast_op_type<T>;
 };
 PYBIND11_NAMESPACE_END(detail)
-PYBIND11_NAMESPACE_END(pybind11)
+PYBIND11_NAMESPACE_END(pybind20)
 
 namespace {
 
@@ -334,10 +334,10 @@ TEST_SUBMODULE(copy_move_policies, m) {
 
 /*
  * Rest of the file:
- * static_assert based tests for pybind11 adaptations of
+ * static_assert based tests for pybind20 adaptations of
  * std::is_move_constructible, std::is_copy_constructible and
  * std::is_copy_assignable (no adaptation of std::is_move_assignable).
- * Difference between pybind11 and std traits: pybind11 traits will also check
+ * Difference between pybind20 and std traits: pybind20 traits will also check
  * the contained value_types.
  */
 
@@ -352,19 +352,19 @@ static_assert(!std::is_move_constructible<NotMovable>::value,
               "!std::is_move_constructible<NotMovable>::value");
 static_assert(std::is_copy_constructible<NotMovable>::value,
               "std::is_copy_constructible<NotMovable>::value");
-static_assert(!pybind11::detail::is_move_constructible<NotMovable>::value,
-              "!pybind11::detail::is_move_constructible<NotMovable>::value");
-static_assert(pybind11::detail::is_copy_constructible<NotMovable>::value,
-              "pybind11::detail::is_copy_constructible<NotMovable>::value");
+static_assert(!pybind20::detail::is_move_constructible<NotMovable>::value,
+              "!pybind20::detail::is_move_constructible<NotMovable>::value");
+static_assert(pybind20::detail::is_copy_constructible<NotMovable>::value,
+              "pybind20::detail::is_copy_constructible<NotMovable>::value");
 static_assert(!std::is_move_assignable<NotMovable>::value,
               "!std::is_move_assignable<NotMovable>::value");
 static_assert(std::is_copy_assignable<NotMovable>::value,
               "std::is_copy_assignable<NotMovable>::value");
-// pybind11 does not have this
-// static_assert(!pybind11::detail::is_move_assignable<NotMovable>::value,
-//               "!pybind11::detail::is_move_assignable<NotMovable>::value");
-static_assert(pybind11::detail::is_copy_assignable<NotMovable>::value,
-              "pybind11::detail::is_copy_assignable<NotMovable>::value");
+// pybind20 does not have this
+// static_assert(!pybind20::detail::is_move_assignable<NotMovable>::value,
+//               "!pybind20::detail::is_move_assignable<NotMovable>::value");
+static_assert(pybind20::detail::is_copy_assignable<NotMovable>::value,
+              "pybind20::detail::is_copy_assignable<NotMovable>::value");
 
 struct NotCopyable {
     NotCopyable() = default;
@@ -377,19 +377,19 @@ static_assert(std::is_move_constructible<NotCopyable>::value,
               "std::is_move_constructible<NotCopyable>::value");
 static_assert(!std::is_copy_constructible<NotCopyable>::value,
               "!std::is_copy_constructible<NotCopyable>::value");
-static_assert(pybind11::detail::is_move_constructible<NotCopyable>::value,
-              "pybind11::detail::is_move_constructible<NotCopyable>::value");
-static_assert(!pybind11::detail::is_copy_constructible<NotCopyable>::value,
-              "!pybind11::detail::is_copy_constructible<NotCopyable>::value");
+static_assert(pybind20::detail::is_move_constructible<NotCopyable>::value,
+              "pybind20::detail::is_move_constructible<NotCopyable>::value");
+static_assert(!pybind20::detail::is_copy_constructible<NotCopyable>::value,
+              "!pybind20::detail::is_copy_constructible<NotCopyable>::value");
 static_assert(std::is_move_assignable<NotCopyable>::value,
               "std::is_move_assignable<NotCopyable>::value");
 static_assert(!std::is_copy_assignable<NotCopyable>::value,
               "!std::is_copy_assignable<NotCopyable>::value");
-// pybind11 does not have this
-// static_assert(!pybind11::detail::is_move_assignable<NotCopyable>::value,
-//               "!pybind11::detail::is_move_assignable<NotCopyable>::value");
-static_assert(!pybind11::detail::is_copy_assignable<NotCopyable>::value,
-              "!pybind11::detail::is_copy_assignable<NotCopyable>::value");
+// pybind20 does not have this
+// static_assert(!pybind20::detail::is_move_assignable<NotCopyable>::value,
+//               "!pybind20::detail::is_move_assignable<NotCopyable>::value");
+static_assert(!pybind20::detail::is_copy_assignable<NotCopyable>::value,
+              "!pybind20::detail::is_copy_assignable<NotCopyable>::value");
 
 struct NotCopyableNotMovable {
     NotCopyableNotMovable() = default;
@@ -402,168 +402,168 @@ static_assert(!std::is_move_constructible<NotCopyableNotMovable>::value,
               "!std::is_move_constructible<NotCopyableNotMovable>::value");
 static_assert(!std::is_copy_constructible<NotCopyableNotMovable>::value,
               "!std::is_copy_constructible<NotCopyableNotMovable>::value");
-static_assert(!pybind11::detail::is_move_constructible<NotCopyableNotMovable>::value,
-              "!pybind11::detail::is_move_constructible<NotCopyableNotMovable>::value");
-static_assert(!pybind11::detail::is_copy_constructible<NotCopyableNotMovable>::value,
-              "!pybind11::detail::is_copy_constructible<NotCopyableNotMovable>::value");
+static_assert(!pybind20::detail::is_move_constructible<NotCopyableNotMovable>::value,
+              "!pybind20::detail::is_move_constructible<NotCopyableNotMovable>::value");
+static_assert(!pybind20::detail::is_copy_constructible<NotCopyableNotMovable>::value,
+              "!pybind20::detail::is_copy_constructible<NotCopyableNotMovable>::value");
 static_assert(!std::is_move_assignable<NotCopyableNotMovable>::value,
               "!std::is_move_assignable<NotCopyableNotMovable>::value");
 static_assert(!std::is_copy_assignable<NotCopyableNotMovable>::value,
               "!std::is_copy_assignable<NotCopyableNotMovable>::value");
-// pybind11 does not have this
-// static_assert(!pybind11::detail::is_move_assignable<NotCopyableNotMovable>::value,
-//               "!pybind11::detail::is_move_assignable<NotCopyableNotMovable>::value");
-static_assert(!pybind11::detail::is_copy_assignable<NotCopyableNotMovable>::value,
-              "!pybind11::detail::is_copy_assignable<NotCopyableNotMovable>::value");
+// pybind20 does not have this
+// static_assert(!pybind20::detail::is_move_assignable<NotCopyableNotMovable>::value,
+//               "!pybind20::detail::is_move_assignable<NotCopyableNotMovable>::value");
+static_assert(!pybind20::detail::is_copy_assignable<NotCopyableNotMovable>::value,
+              "!pybind20::detail::is_copy_assignable<NotCopyableNotMovable>::value");
 
 struct NotMovableVector : std::vector<NotMovable> {};
 static_assert(std::is_move_constructible<NotMovableVector>::value,
               "std::is_move_constructible<NotMovableVector>::value");
 static_assert(std::is_copy_constructible<NotMovableVector>::value,
               "std::is_copy_constructible<NotMovableVector>::value");
-static_assert(!pybind11::detail::is_move_constructible<NotMovableVector>::value,
-              "!pybind11::detail::is_move_constructible<NotMovableVector>::value");
-static_assert(pybind11::detail::is_copy_constructible<NotMovableVector>::value,
-              "pybind11::detail::is_copy_constructible<NotMovableVector>::value");
+static_assert(!pybind20::detail::is_move_constructible<NotMovableVector>::value,
+              "!pybind20::detail::is_move_constructible<NotMovableVector>::value");
+static_assert(pybind20::detail::is_copy_constructible<NotMovableVector>::value,
+              "pybind20::detail::is_copy_constructible<NotMovableVector>::value");
 static_assert(std::is_move_assignable<NotMovableVector>::value,
               "std::is_move_assignable<NotMovableVector>::value");
 static_assert(std::is_copy_assignable<NotMovableVector>::value,
               "std::is_copy_assignable<NotMovableVector>::value");
-// pybind11 does not have this
-// static_assert(!pybind11::detail::is_move_assignable<NotMovableVector>::value,
-//               "!pybind11::detail::is_move_assignable<NotMovableVector>::value");
-static_assert(pybind11::detail::is_copy_assignable<NotMovableVector>::value,
-              "pybind11::detail::is_copy_assignable<NotMovableVector>::value");
+// pybind20 does not have this
+// static_assert(!pybind20::detail::is_move_assignable<NotMovableVector>::value,
+//               "!pybind20::detail::is_move_assignable<NotMovableVector>::value");
+static_assert(pybind20::detail::is_copy_assignable<NotMovableVector>::value,
+              "pybind20::detail::is_copy_assignable<NotMovableVector>::value");
 
 struct NotCopyableVector : std::vector<NotCopyable> {};
 static_assert(std::is_move_constructible<NotCopyableVector>::value,
               "std::is_move_constructible<NotCopyableVector>::value");
 static_assert(std::is_copy_constructible<NotCopyableVector>::value,
               "std::is_copy_constructible<NotCopyableVector>::value");
-static_assert(pybind11::detail::is_move_constructible<NotCopyableVector>::value,
-              "pybind11::detail::is_move_constructible<NotCopyableVector>::value");
-static_assert(!pybind11::detail::is_copy_constructible<NotCopyableVector>::value,
-              "!pybind11::detail::is_copy_constructible<NotCopyableVector>::value");
+static_assert(pybind20::detail::is_move_constructible<NotCopyableVector>::value,
+              "pybind20::detail::is_move_constructible<NotCopyableVector>::value");
+static_assert(!pybind20::detail::is_copy_constructible<NotCopyableVector>::value,
+              "!pybind20::detail::is_copy_constructible<NotCopyableVector>::value");
 static_assert(std::is_move_assignable<NotCopyableVector>::value,
               "std::is_move_assignable<NotCopyableVector>::value");
 static_assert(std::is_copy_assignable<NotCopyableVector>::value,
               "std::is_copy_assignable<NotCopyableVector>::value");
-// pybind11 does not have this
-// static_assert(!pybind11::detail::is_move_assignable<NotCopyableVector>::value,
-//               "!pybind11::detail::is_move_assignable<NotCopyableVector>::value");
-static_assert(!pybind11::detail::is_copy_assignable<NotCopyableVector>::value,
-              "!pybind11::detail::is_copy_assignable<NotCopyableVector>::value");
+// pybind20 does not have this
+// static_assert(!pybind20::detail::is_move_assignable<NotCopyableVector>::value,
+//               "!pybind20::detail::is_move_assignable<NotCopyableVector>::value");
+static_assert(!pybind20::detail::is_copy_assignable<NotCopyableVector>::value,
+              "!pybind20::detail::is_copy_assignable<NotCopyableVector>::value");
 
 struct NotCopyableNotMovableVector : std::vector<NotCopyableNotMovable> {};
 static_assert(std::is_move_constructible<NotCopyableNotMovableVector>::value,
               "std::is_move_constructible<NotCopyableNotMovableVector>::value");
 static_assert(std::is_copy_constructible<NotCopyableNotMovableVector>::value,
               "std::is_copy_constructible<NotCopyableNotMovableVector>::value");
-static_assert(!pybind11::detail::is_move_constructible<NotCopyableNotMovableVector>::value,
-              "!pybind11::detail::is_move_constructible<NotCopyableNotMovableVector>::value");
-static_assert(!pybind11::detail::is_copy_constructible<NotCopyableNotMovableVector>::value,
-              "!pybind11::detail::is_copy_constructible<NotCopyableNotMovableVector>::value");
+static_assert(!pybind20::detail::is_move_constructible<NotCopyableNotMovableVector>::value,
+              "!pybind20::detail::is_move_constructible<NotCopyableNotMovableVector>::value");
+static_assert(!pybind20::detail::is_copy_constructible<NotCopyableNotMovableVector>::value,
+              "!pybind20::detail::is_copy_constructible<NotCopyableNotMovableVector>::value");
 static_assert(std::is_move_assignable<NotCopyableNotMovableVector>::value,
               "std::is_move_assignable<NotCopyableNotMovableVector>::value");
 static_assert(std::is_copy_assignable<NotCopyableNotMovableVector>::value,
               "std::is_copy_assignable<NotCopyableNotMovableVector>::value");
-// pybind11 does not have this
-// static_assert(!pybind11::detail::is_move_assignable<NotCopyableNotMovableVector>::value,
-//               "!pybind11::detail::is_move_assignable<NotCopyableNotMovableVector>::value");
-static_assert(!pybind11::detail::is_copy_assignable<NotCopyableNotMovableVector>::value,
-              "!pybind11::detail::is_copy_assignable<NotCopyableNotMovableVector>::value");
+// pybind20 does not have this
+// static_assert(!pybind20::detail::is_move_assignable<NotCopyableNotMovableVector>::value,
+//               "!pybind20::detail::is_move_assignable<NotCopyableNotMovableVector>::value");
+static_assert(!pybind20::detail::is_copy_assignable<NotCopyableNotMovableVector>::value,
+              "!pybind20::detail::is_copy_assignable<NotCopyableNotMovableVector>::value");
 
 struct NotMovableMap : std::map<int, NotMovable> {};
 static_assert(std::is_move_constructible<NotMovableMap>::value,
               "std::is_move_constructible<NotMovableMap>::value");
 static_assert(std::is_copy_constructible<NotMovableMap>::value,
               "std::is_copy_constructible<NotMovableMap>::value");
-static_assert(!pybind11::detail::is_move_constructible<NotMovableMap>::value,
-              "!pybind11::detail::is_move_constructible<NotMovableMap>::value");
-static_assert(pybind11::detail::is_copy_constructible<NotMovableMap>::value,
-              "pybind11::detail::is_copy_constructible<NotMovableMap>::value");
+static_assert(!pybind20::detail::is_move_constructible<NotMovableMap>::value,
+              "!pybind20::detail::is_move_constructible<NotMovableMap>::value");
+static_assert(pybind20::detail::is_copy_constructible<NotMovableMap>::value,
+              "pybind20::detail::is_copy_constructible<NotMovableMap>::value");
 static_assert(std::is_move_assignable<NotMovableMap>::value,
               "std::is_move_assignable<NotMovableMap>::value");
 static_assert(std::is_copy_assignable<NotMovableMap>::value,
               "std::is_copy_assignable<NotMovableMap>::value");
-// pybind11 does not have this
-// static_assert(!pybind11::detail::is_move_assignable<NotMovableMap>::value,
-//               "!pybind11::detail::is_move_assignable<NotMovableMap>::value");
-static_assert(pybind11::detail::is_copy_assignable<NotMovableMap>::value,
-              "pybind11::detail::is_copy_assignable<NotMovableMap>::value");
+// pybind20 does not have this
+// static_assert(!pybind20::detail::is_move_assignable<NotMovableMap>::value,
+//               "!pybind20::detail::is_move_assignable<NotMovableMap>::value");
+static_assert(pybind20::detail::is_copy_assignable<NotMovableMap>::value,
+              "pybind20::detail::is_copy_assignable<NotMovableMap>::value");
 
 struct NotCopyableMap : std::map<int, NotCopyable> {};
 static_assert(std::is_move_constructible<NotCopyableMap>::value,
               "std::is_move_constructible<NotCopyableMap>::value");
 static_assert(std::is_copy_constructible<NotCopyableMap>::value,
               "std::is_copy_constructible<NotCopyableMap>::value");
-static_assert(pybind11::detail::is_move_constructible<NotCopyableMap>::value,
-              "pybind11::detail::is_move_constructible<NotCopyableMap>::value");
-static_assert(!pybind11::detail::is_copy_constructible<NotCopyableMap>::value,
-              "!pybind11::detail::is_copy_constructible<NotCopyableMap>::value");
+static_assert(pybind20::detail::is_move_constructible<NotCopyableMap>::value,
+              "pybind20::detail::is_move_constructible<NotCopyableMap>::value");
+static_assert(!pybind20::detail::is_copy_constructible<NotCopyableMap>::value,
+              "!pybind20::detail::is_copy_constructible<NotCopyableMap>::value");
 static_assert(std::is_move_assignable<NotCopyableMap>::value,
               "std::is_move_assignable<NotCopyableMap>::value");
 static_assert(std::is_copy_assignable<NotCopyableMap>::value,
               "std::is_copy_assignable<NotCopyableMap>::value");
-// pybind11 does not have this
-// static_assert(!pybind11::detail::is_move_assignable<NotCopyableMap>::value,
-//               "!pybind11::detail::is_move_assignable<NotCopyableMap>::value");
-static_assert(!pybind11::detail::is_copy_assignable<NotCopyableMap>::value,
-              "!pybind11::detail::is_copy_assignable<NotCopyableMap>::value");
+// pybind20 does not have this
+// static_assert(!pybind20::detail::is_move_assignable<NotCopyableMap>::value,
+//               "!pybind20::detail::is_move_assignable<NotCopyableMap>::value");
+static_assert(!pybind20::detail::is_copy_assignable<NotCopyableMap>::value,
+              "!pybind20::detail::is_copy_assignable<NotCopyableMap>::value");
 
 struct NotCopyableNotMovableMap : std::map<int, NotCopyableNotMovable> {};
 static_assert(std::is_move_constructible<NotCopyableNotMovableMap>::value,
               "std::is_move_constructible<NotCopyableNotMovableMap>::value");
 static_assert(std::is_copy_constructible<NotCopyableNotMovableMap>::value,
               "std::is_copy_constructible<NotCopyableNotMovableMap>::value");
-static_assert(!pybind11::detail::is_move_constructible<NotCopyableNotMovableMap>::value,
-              "!pybind11::detail::is_move_constructible<NotCopyableNotMovableMap>::value");
-static_assert(!pybind11::detail::is_copy_constructible<NotCopyableNotMovableMap>::value,
-              "!pybind11::detail::is_copy_constructible<NotCopyableNotMovableMap>::value");
+static_assert(!pybind20::detail::is_move_constructible<NotCopyableNotMovableMap>::value,
+              "!pybind20::detail::is_move_constructible<NotCopyableNotMovableMap>::value");
+static_assert(!pybind20::detail::is_copy_constructible<NotCopyableNotMovableMap>::value,
+              "!pybind20::detail::is_copy_constructible<NotCopyableNotMovableMap>::value");
 static_assert(std::is_move_assignable<NotCopyableNotMovableMap>::value,
               "std::is_move_assignable<NotCopyableNotMovableMap>::value");
 static_assert(std::is_copy_assignable<NotCopyableNotMovableMap>::value,
               "std::is_copy_assignable<NotCopyableNotMovableMap>::value");
-// pybind11 does not have this
-// static_assert(!pybind11::detail::is_move_assignable<NotCopyableNotMovableMap>::value,
-//               "!pybind11::detail::is_move_assignable<NotCopyableNotMovableMap>::value");
-static_assert(!pybind11::detail::is_copy_assignable<NotCopyableNotMovableMap>::value,
-              "!pybind11::detail::is_copy_assignable<NotCopyableNotMovableMap>::value");
+// pybind20 does not have this
+// static_assert(!pybind20::detail::is_move_assignable<NotCopyableNotMovableMap>::value,
+//               "!pybind20::detail::is_move_assignable<NotCopyableNotMovableMap>::value");
+static_assert(!pybind20::detail::is_copy_assignable<NotCopyableNotMovableMap>::value,
+              "!pybind20::detail::is_copy_assignable<NotCopyableNotMovableMap>::value");
 
 struct RecursiveVector : std::vector<RecursiveVector> {};
 static_assert(std::is_move_constructible<RecursiveVector>::value,
               "std::is_move_constructible<RecursiveVector>::value");
 static_assert(std::is_copy_constructible<RecursiveVector>::value,
               "std::is_copy_constructible<RecursiveVector>::value");
-static_assert(pybind11::detail::is_move_constructible<RecursiveVector>::value,
-              "pybind11::detail::is_move_constructible<RecursiveVector>::value");
-static_assert(pybind11::detail::is_copy_constructible<RecursiveVector>::value,
-              "pybind11::detail::is_copy_constructible<RecursiveVector>::value");
+static_assert(pybind20::detail::is_move_constructible<RecursiveVector>::value,
+              "pybind20::detail::is_move_constructible<RecursiveVector>::value");
+static_assert(pybind20::detail::is_copy_constructible<RecursiveVector>::value,
+              "pybind20::detail::is_copy_constructible<RecursiveVector>::value");
 static_assert(std::is_move_assignable<RecursiveVector>::value,
               "std::is_move_assignable<RecursiveVector>::value");
 static_assert(std::is_copy_assignable<RecursiveVector>::value,
               "std::is_copy_assignable<RecursiveVector>::value");
-// pybind11 does not have this
-// static_assert(!pybind11::detail::is_move_assignable<RecursiveVector>::value,
-//               "!pybind11::detail::is_move_assignable<RecursiveVector>::value");
-static_assert(pybind11::detail::is_copy_assignable<RecursiveVector>::value,
-              "pybind11::detail::is_copy_assignable<RecursiveVector>::value");
+// pybind20 does not have this
+// static_assert(!pybind20::detail::is_move_assignable<RecursiveVector>::value,
+//               "!pybind20::detail::is_move_assignable<RecursiveVector>::value");
+static_assert(pybind20::detail::is_copy_assignable<RecursiveVector>::value,
+              "pybind20::detail::is_copy_assignable<RecursiveVector>::value");
 
 struct RecursiveMap : std::map<int, RecursiveMap> {};
 static_assert(std::is_move_constructible<RecursiveMap>::value,
               "std::is_move_constructible<RecursiveMap>::value");
 static_assert(std::is_copy_constructible<RecursiveMap>::value,
               "std::is_copy_constructible<RecursiveMap>::value");
-static_assert(pybind11::detail::is_move_constructible<RecursiveMap>::value,
-              "pybind11::detail::is_move_constructible<RecursiveMap>::value");
-static_assert(pybind11::detail::is_copy_constructible<RecursiveMap>::value,
-              "pybind11::detail::is_copy_constructible<RecursiveMap>::value");
+static_assert(pybind20::detail::is_move_constructible<RecursiveMap>::value,
+              "pybind20::detail::is_move_constructible<RecursiveMap>::value");
+static_assert(pybind20::detail::is_copy_constructible<RecursiveMap>::value,
+              "pybind20::detail::is_copy_constructible<RecursiveMap>::value");
 static_assert(std::is_move_assignable<RecursiveMap>::value,
               "std::is_move_assignable<RecursiveMap>::value");
 static_assert(std::is_copy_assignable<RecursiveMap>::value,
               "std::is_copy_assignable<RecursiveMap>::value");
-// pybind11 does not have this
-// static_assert(!pybind11::detail::is_move_assignable<RecursiveMap>::value,
-//               "!pybind11::detail::is_move_assignable<RecursiveMap>::value");
-static_assert(pybind11::detail::is_copy_assignable<RecursiveMap>::value,
-              "pybind11::detail::is_copy_assignable<RecursiveMap>::value");
+// pybind20 does not have this
+// static_assert(!pybind20::detail::is_move_assignable<RecursiveMap>::value,
+//               "!pybind20::detail::is_move_assignable<RecursiveMap>::value");
+static_assert(pybind20::detail::is_copy_assignable<RecursiveMap>::value,
+              "pybind20::detail::is_copy_assignable<RecursiveMap>::value");

@@ -27,7 +27,7 @@ private:
 } // namespace vector_unique_ptr_member
 } // namespace pybind11_tests
 
-namespace pybind11 {
+namespace pybind20 {
 namespace detail {
 
 template <>
@@ -39,7 +39,7 @@ struct is_move_constructible<pybind11_tests::vector_unique_ptr_member::VectorOwn
     : std::false_type {};
 
 } // namespace detail
-} // namespace pybind11
+} // namespace pybind20
 
 using namespace pybind11_tests::vector_unique_ptr_member;
 

@@ -136,7 +136,7 @@ def build_global(session: nox.Session) -> None:
 
     installer = ["--installer=uv"] if session.venv_backend == "uv" else []
     session.install("build", "tomlkit")
-    session.log("Building pybind11-global files")
+    session.log("Building pybind20-global files")
     pyproject = Path("pyproject.toml")
     with preserve_file(pyproject):
         newer_txt = session.run("python", "tools/make_global.py", silent=True)

@@ -6,7 +6,7 @@
     All rights reserved. Use of this source code is governed by a
     BSD-style license that can be found in the LICENSE file.
 */
-#include <pybind11/gil_safe_call_once.h>
+#include <pybind20/gil_safe_call_once.h>
 
 #include "test_exceptions.h"
 
@@ -278,7 +278,7 @@ TEST_SUBMODULE(exceptions, m) {
             if ((err && e.what() != std::string("ValueError: foo"))
                 || (!err
                     && e.what()
-                           != std::string("Internal error: pybind11::error_already_set called "
+                           != std::string("Internal error: pybind20::error_already_set called "
                                           "while Python error indicator not set."))) {
                 PyErr_Clear();
                 throw std::runtime_error("error message mismatch");
@@ -378,7 +378,7 @@ TEST_SUBMODULE(exceptions, m) {
         }
     });
 
-    // https://github.com/pybind/pybind11/issues/4075
+    // https://github.com/pybind/pybind20/issues/4075
     m.def("test_pypy_oserror_normalization", []() {
         try {
             py::module_::import("io").attr("open")("this_filename_must_not_exist", "r");

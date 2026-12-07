@@ -289,7 +289,7 @@ def test_keyword_only_args(msg):
     """
     )
 
-    # https://github.com/pybind/pybind11/pull/3402#issuecomment-963341987
+    # https://github.com/pybind/pybind20/pull/3402#issuecomment-963341987
     x = m.first_arg_kw_only(i=1)
     x.method()
     x.method(i=1, j=2)
@@ -385,7 +385,7 @@ def test_positional_only_args():
 
     # pos_only at the beginning of the argument list was "broken" in how it was displayed (though
     # this is fairly useless in practice).  Related to:
-    # https://github.com/pybind/pybind11/pull/3402#issuecomment-963341987
+    # https://github.com/pybind/pybind20/pull/3402#issuecomment-963341987
     assert (
         m.first_arg_kw_only.pos_only.__doc__
         == "pos_only(self: pybind11_tests.kwargs_and_defaults.first_arg_kw_only, /, i: typing.SupportsInt | typing.SupportsIndex, j: typing.SupportsInt | typing.SupportsIndex) -> None\n"

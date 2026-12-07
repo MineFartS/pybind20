@@ -3,7 +3,7 @@
 First steps
 ###########
 
-This sections demonstrates the basic features of pybind11. Before getting
+This sections demonstrates the basic features of pybind20. Before getting
 started, make sure that development environment is set up to compile the
 included set of test cases.
 
@@ -64,7 +64,7 @@ command line.
 
     Advanced users who are already familiar with Boost.Python may want to skip
     the tutorial and look at the test cases in the :file:`tests` directory,
-    which exercise all features of pybind11.
+    which exercise all features of pybind20.
 
 Header and namespace conventions
 ================================
@@ -73,13 +73,13 @@ For brevity, all code examples assume that the following two lines are present:
 
 .. code-block:: cpp
 
-    #include <pybind11/pybind11.h>
+    #include <pybind20/pybind20.h>
 
-    namespace py = pybind11;
+    namespace py = pybind20;
 
 .. note::
 
-    ``pybind11/pybind11.h`` includes ``Python.h``, as such it must be the first file
+    ``pybind20/pybind20.h`` includes ``Python.h``, as such it must be the first file
     included in any source file or header for `the same reasons as Python.h`_.
 
 .. _`the same reasons as Python.h`: https://docs.python.org/3/extending/extending.html#a-simple-example
@@ -105,16 +105,16 @@ a file named :file:`example.cpp` with the following contents:
 
 .. code-block:: cpp
 
-    #include <pybind11/pybind11.h>
+    #include <pybind20/pybind20.h>
 
-    namespace py = pybind11;
+    namespace py = pybind20;
 
     int add(int i, int j) {
         return i + j;
     }
 
     PYBIND11_MODULE(example, m, py::mod_gil_not_used()) {
-        m.doc() = "pybind11 example plugin"; // optional module docstring
+        m.doc() = "pybind20 example plugin"; // optional module docstring
 
         m.def("add", &add, "A function that adds two numbers");
     }
@@ -137,19 +137,19 @@ generates binding code that exposes the ``add()`` function to Python.
     approach and the used syntax are borrowed from Boost.Python, though the
     underlying implementation is very different.
 
-pybind11 is a header-only library, hence it is not necessary to link against
+pybind20 is a header-only library, hence it is not necessary to link against
 any special libraries and there are no intermediate (magic) translation steps.
 On Linux, the above example can be compiled using the following command:
 
 .. code-block:: bash
 
-    $ c++ -O3 -Wall -shared -std=c++11 -fPIC $(python3 -m pybind11 --includes) example.cpp -o example$(python3 -m pybind11 --extension-suffix)
+    $ c++ -O3 -Wall -shared -std=c++11 -fPIC $(python3 -m pybind20 --includes) example.cpp -o example$(python3 -m pybind20 --extension-suffix)
 
 .. note::
 
-    If you used :ref:`include_as_a_submodule` to get the pybind11 source, then
-    use ``$(python3-config --includes) -Iextern/pybind11/include`` instead of
-    ``$(python3 -m pybind11 --includes)`` in the above compilation, as
+    If you used :ref:`include_as_a_submodule` to get the pybind20 source, then
+    use ``$(python3-config --includes) -Iextern/pybind20/include`` instead of
+    ``$(python3 -m pybind20 --includes)`` in the above compilation, as
     explained in :ref:`building_manually`.
 
 For more details on the required compiler flags on Linux and macOS, see
@@ -226,13 +226,13 @@ A shorter notation for named arguments is also available:
     // regular notation
     m.def("add1", &add, py::arg("i"), py::arg("j"));
     // shorthand
-    using namespace pybind11::literals;
+    using namespace pybind20::literals;
     m.def("add2", &add, "i"_a, "j"_a);
 
 The :var:`_a` suffix forms a C++11 literal which is equivalent to :class:`arg`.
 Note that the literal operator must first be made visible with the directive
-``using namespace pybind11::literals``. This does not bring in anything else
-from the ``pybind11`` namespace except for literals.
+``using namespace pybind20::literals``. This does not bring in anything else
+from the ``pybind20`` namespace except for literals.
 
 .. _default_args:
 
@@ -247,7 +247,7 @@ Suppose now that the function to be bound has default arguments, e.g.:
         return i + j;
     }
 
-Unfortunately, pybind11 cannot automatically extract these parameters, since they
+Unfortunately, pybind20 cannot automatically extract these parameters, since they
 are not part of the function's type information. However, they are simple to specify
 using an extension of :class:`arg`:
 

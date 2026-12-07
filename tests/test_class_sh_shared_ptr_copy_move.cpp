@@ -41,7 +41,7 @@ struct Outer {
 } // namespace
 
 TEST_SUBMODULE(class_sh_shared_ptr_copy_move, m) {
-    namespace py = pybind11;
+    namespace py = pybind20;
 
     py::class_<FooShPtr, std::shared_ptr<FooShPtr>>(m, "FooShPtr")
         .def("get_history", &FooShPtr::get_history);

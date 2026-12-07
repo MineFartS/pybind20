@@ -2,14 +2,14 @@ cmake_minimum_required(VERSION 3.15...4.2)
 
 project(test_installed_target CXX)
 
-find_package(pybind11 CONFIG REQUIRED)
-message(STATUS "Found pybind11 v${pybind11_VERSION}: ${pybind11_INCLUDE_DIRS}")
+find_package(pybind20 CONFIG REQUIRED)
+message(STATUS "Found pybind20 v${pybind11_VERSION}: ${pybind11_INCLUDE_DIRS}")
 
 add_library(test_installed_target MODULE ../main.cpp)
 
-target_link_libraries(test_installed_target PRIVATE pybind11::module)
+target_link_libraries(test_installed_target PRIVATE pybind20::module)
 
-# If a pybind11 option is on, main.cpp checks that the matching macro reached this
+# If a pybind20 option is on, main.cpp checks that the matching macro reached this
 # consumer target via the installed pybind11_headers usage requirements.
 foreach(opt IN ITEMS PYBIND11_DISABLE_HANDLE_TYPE_NAME_DEFAULT_IMPLEMENTATION
                      PYBIND11_SIMPLE_GIL_MANAGEMENT)
@@ -22,7 +22,7 @@ set_target_properties(test_installed_target PROPERTIES OUTPUT_NAME test_cmake_bu
 # Make sure result is, for example, test_installed_target.so, not libtest_installed_target.dylib
 pybind11_extension(test_installed_target)
 
-# Do not treat includes from IMPORTED target as SYSTEM (Python headers in pybind11::module).
+# Do not treat includes from IMPORTED target as SYSTEM (Python headers in pybind20::module).
 # This may be needed to resolve header conflicts, e.g. between Python release and debug headers.
 set_target_properties(test_installed_target PROPERTIES NO_SYSTEM_FROM_IMPORTED ON)
 

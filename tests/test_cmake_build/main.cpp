@@ -1,4 +1,4 @@
-#include <pybind11/pybind11.h>
+#include <pybind20/pybind20.h>
 
 #ifdef EXPECT_PYBIND11_DISABLE_HANDLE_TYPE_NAME_DEFAULT_IMPLEMENTATION
 #    ifndef PYBIND11_DISABLE_HANDLE_TYPE_NAME_DEFAULT_IMPLEMENTATION
@@ -11,7 +11,7 @@
 #    endif
 #endif
 
-namespace py = pybind11;
+namespace py = pybind20;
 
 PYBIND11_MODULE(test_cmake_build, m, py::mod_gil_not_used()) {
     m.def("add", [](int i, int j) { return i + j; });
