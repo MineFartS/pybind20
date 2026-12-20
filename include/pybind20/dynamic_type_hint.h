@@ -29,7 +29,7 @@
  * namespace py = pybind20;
  *
  * // 1. Declare a strongly-typed wrapper with its module and attribute names
- * PYBIND11_DYNAMIC_TYPE_HINT(PathTypeHint, "pathlib", "Path")
+ * PYBIND20_DYNAMIC_TYPE_HINT(PathTypeHint, "pathlib", "Path")
  *
  * // 2. Use it as a parameter or return type in C++ functions
  * PathTypeHint get_path() {
@@ -37,7 +37,7 @@
  * }
  *
  * // 3. Register the hint in your module so stubgen emits the proper import
- * PYBIND11_MODULE(example, m) {
+ * PYBIND20_MODULE(example, m) {
  *     py::register_dynamic_type_hint<PathTypeHint>(m);
  *     m.def("get_path", &get_path);
  * }
@@ -81,10 +81,10 @@ namespace pybind20 {
 
 } // namespace pybind20
 
-#define PYBIND11_DYNAMIC_TYPE_HINT(TypeName, ModuleStr, AttrStr) \
+#define PYBIND20_DYNAMIC_TYPE_HINT(TypeName, ModuleStr, AttrStr) \
     struct TypeName : ::pybind20::dynamic_type_hint< \
-        decltype(PYBIND11_CSTR(ModuleStr)), \
-        decltype(PYBIND11_CSTR(AttrStr)) \
+        decltype(PYBIND20_CSTR(ModuleStr)), \
+        decltype(PYBIND20_CSTR(AttrStr)) \
     > {}; \
     namespace pybind20::detail { \
         template <> struct type_caster<TypeName> : dynamic_type_caster<TypeName> {}; \
