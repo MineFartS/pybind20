@@ -8,12 +8,12 @@
 */
 #pragma once
 
-#include "detail/descr.h"
-#include "pytypes.h"
-#include "cast.h"
 #include "pybind20.h"
+#include "typing.h"
 
-#include <type_traits>
+#include <algorithm>
+#include <cstddef>
+#include <utility>
 
 /**
  * @file dynamic_type_hint.h
@@ -46,27 +46,34 @@
 
 namespace pybind20 {
 
-    template <typename ModuleDescr, typename AttrDescr>
+    using typing::StringLiteral;
+
+    template <StringLiteral ModuleStr, StringLiteral AttrStr>
     struct dynamic_type_hint {
         object i;
-        static constexpr auto modl_name = ModuleDescr{};
-        static constexpr auto attr_name = AttrDescr{};
+        static constexpr const auto &modl_name = ModuleStr.name;
+        static constexpr const auto &attr_name = AttrStr.name;
+
+        dynamic_type_hint() = default;
+        dynamic_type_hint(object obj) : i(std::move(obj)) {}
+        dynamic_type_hint(handle h) : i(reinterpret_borrow<object>(h)) {}
     };
 
     template <typename HintType>
     inline void register_dynamic_type_hint(module_ &m) {
-        class_<HintType> hint_cls(m, HintType::attr_name.text, module_local());
-        hint_cls.attr("__module__") = cast(HintType::modl_name.text);
+        class_<HintType> hint_cls(m, HintType::attr_name, module_local());
+        hint_cls.attr("__module__") = cast(HintType::modl_name);
     }
 
     namespace detail {
 
         template <typename T>
-        struct dynamic_type_caster {
+        struct dynamic_type_caster { public:
             
-            PYBIND11_TYPE_CASTER(T, T::attr_name);
+            PYBIND11_TYPE_CASTER(T, const_name(T::attr_name));
 
             bool load(handle src, bool) {
+                if (!src) return false;
                 value.i = reinterpret_borrow<object>(src);
                 return true;
             }
@@ -82,11 +89,11 @@ namespace pybind20 {
 } // namespace pybind20
 
 #define PYBIND20_DYNAMIC_TYPE_HINT(TypeName, ModuleStr, AttrStr) \
-    struct TypeName : ::pybind20::dynamic_type_hint< \
-        decltype(PYBIND20_CSTR(ModuleStr)), \
-        decltype(PYBIND20_CSTR(AttrStr)) \
-    > {}; \
+    struct TypeName : ::pybind20::dynamic_type_hint<ModuleStr, AttrStr> { \
+        using dynamic_type_hint::dynamic_type_hint; \
+    }; \
     namespace pybind20::detail { \
-        template <> struct type_caster<TypeName> : dynamic_type_caster<TypeName> {}; \
+        template <> \
+        struct type_caster<TypeName> : dynamic_type_caster<TypeName> {}; \
     }
 
