@@ -14,10 +14,9 @@
 #include <vector>
 
 #include "nlohmann/json.hpp"
+#include "pybind20/pybind20.h"
 
-#include "pybind11/pybind11.h"
-
-namespace py = pybind11;
+namespace py = pybind20;
 namespace nl = nlohmann;
 
 namespace pyjson
@@ -215,7 +214,7 @@ namespace nlohmann
 }
 
 // pybind11 caster
-namespace pybind11
+namespace pybind20
 {
     namespace detail
     {
