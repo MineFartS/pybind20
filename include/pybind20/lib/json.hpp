@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 
-#include "nlohmann/json.hpp"
+#include "pybind20/lib/nl_json.hpp"
 #include "pybind20/pybind20.h"
 
 namespace py = pybind20;
